@@ -1,0 +1,301 @@
+{
+ "V": {
+  "step1": [
+   {
+    "config": "e2_vllm_off",
+    "proposals": 0,
+    "started": true,
+    "start_error": null,
+    "n_tune": 10,
+    "errors": 0,
+    "guard": false,
+    "mem_after_load_gib": 23.45,
+    "startup_s": 159.7,
+    "checks": [
+     8,
+     10
+    ],
+    "score": 29.7412392423431,
+    "prefill_median": 3247.5821815030354,
+    "cap_hits": 0,
+    "skipped": null,
+    "not_eligible": []
+   },
+   {
+    "config": "e2_vllm_mtp1",
+    "proposals": 1,
+    "started": true,
+    "start_error": null,
+    "n_tune": 10,
+    "errors": 0,
+    "guard": false,
+    "mem_after_load_gib": 24.41,
+    "startup_s": 145.6,
+    "checks": [
+     9,
+     10
+    ],
+    "score": 45.687103892197,
+    "prefill_median": 3238.716287325195,
+    "cap_hits": 0,
+    "skipped": null,
+    "not_eligible": []
+   },
+   {
+    "config": "e2_vllm_mtp2",
+    "proposals": 2,
+    "started": true,
+    "start_error": null,
+    "n_tune": 10,
+    "errors": 0,
+    "guard": false,
+    "mem_after_load_gib": 24.26,
+    "startup_s": 135.6,
+    "checks": [
+     9,
+     10
+    ],
+    "score": 46.02946756178073,
+    "prefill_median": 2416.4630885985416,
+    "cap_hits": 0,
+    "skipped": null,
+    "not_eligible": []
+   },
+   {
+    "config": "e2_vllm_mtp3",
+    "proposals": 3,
+    "started": true,
+    "start_error": null,
+    "n_tune": 10,
+    "errors": 0,
+    "guard": false,
+    "mem_after_load_gib": 24.22,
+    "startup_s": 153.7,
+    "checks": [
+     10,
+     10
+    ],
+    "score": 42.224842371442286,
+    "prefill_median": 3309.7967809870984,
+    "cap_hits": 0,
+    "skipped": null,
+    "not_eligible": []
+   },
+   {
+    "config": "e2_vllm_mtp4",
+    "proposals": 4,
+    "started": true,
+    "start_error": null,
+    "n_tune": 10,
+    "errors": 0,
+    "guard": false,
+    "mem_after_load_gib": 24.66,
+    "startup_s": 133.5,
+    "checks": [
+     10,
+     10
+    ],
+    "score": 36.384736975815144,
+    "prefill_median": 3306.676642798827,
+    "cap_hits": 0,
+    "skipped": null,
+    "not_eligible": []
+   },
+   {
+    "config": "e2_vllm_mtp5",
+    "proposals": 5,
+    "started": false,
+    "start_error": "RuntimeError: server did not start (running=false)",
+    "n_tune": 0,
+    "errors": 0,
+    "guard": false,
+    "mem_after_load_gib": null,
+    "startup_s": null,
+    "checks": null,
+    "score": null,
+    "prefill_median": null,
+    "cap_hits": 0,
+    "skipped": null,
+    "not_eligible": [
+     "did not start"
+    ]
+   }
+  ],
+  "step2": {
+   "config": "e2_vllm_mtp1_at",
+   "proposals": 1,
+   "started": true,
+   "start_error": null,
+   "n_tune": 10,
+   "errors": 0,
+   "guard": false,
+   "mem_after_load_gib": 25.14,
+   "startup_s": 133.8,
+   "checks": [
+    10,
+    10
+   ],
+   "score": 45.07418527945691,
+   "prefill_median": 3251.32453573553,
+   "cap_hits": 0,
+   "skipped": null,
+   "not_eligible": []
+  },
+  "step1_pick": "e2_vllm_mtp1",
+  "step1_tied": [
+   "e2_vllm_mtp1",
+   "e2_vllm_mtp2"
+  ],
+  "final": "e2_vllm_mtp1"
+ },
+ "S": {
+  "step1": [
+   {
+    "config": "e2_sglang_off",
+    "proposals": 0,
+    "started": true,
+    "start_error": null,
+    "n_tune": 10,
+    "errors": 0,
+    "guard": false,
+    "mem_after_load_gib": 39.12,
+    "startup_s": 315.8,
+    "checks": [
+     8,
+     10
+    ],
+    "score": 28.387317529881972,
+    "prefill_median": 4719.938850047591,
+    "cap_hits": 0,
+    "skipped": null,
+    "not_eligible": []
+   },
+   {
+    "config": "e2_sglang_nextn1",
+    "proposals": 1,
+    "started": true,
+    "start_error": null,
+    "n_tune": 10,
+    "errors": 0,
+    "guard": false,
+    "mem_after_load_gib": 40.71,
+    "startup_s": 287.6,
+    "checks": [
+     10,
+     10
+    ],
+    "score": 48.651911248124655,
+    "prefill_median": 4519.129771806454,
+    "cap_hits": 0,
+    "skipped": null,
+    "not_eligible": []
+   },
+   {
+    "config": "e2_sglang_nextn2",
+    "proposals": 2,
+    "started": true,
+    "start_error": null,
+    "n_tune": 10,
+    "errors": 0,
+    "guard": false,
+    "mem_after_load_gib": 40.47,
+    "startup_s": 297.4,
+    "checks": [
+     9,
+     10
+    ],
+    "score": 49.13294927207251,
+    "prefill_median": 4517.3382128768935,
+    "cap_hits": 0,
+    "skipped": null,
+    "not_eligible": []
+   },
+   {
+    "config": "e2_sglang_nextn3",
+    "proposals": 3,
+    "started": true,
+    "start_error": null,
+    "n_tune": 10,
+    "errors": 0,
+    "guard": false,
+    "mem_after_load_gib": 40.23,
+    "startup_s": 285.4,
+    "checks": [
+     10,
+     10
+    ],
+    "score": 45.61157162858174,
+    "prefill_median": 4384.39241372598,
+    "cap_hits": 0,
+    "skipped": null,
+    "not_eligible": []
+   },
+   {
+    "config": "e2_sglang_nextn4",
+    "proposals": 4,
+    "started": true,
+    "start_error": null,
+    "n_tune": 10,
+    "errors": 0,
+    "guard": false,
+    "mem_after_load_gib": 40.41,
+    "startup_s": 305.3,
+    "checks": [
+     9,
+     10
+    ],
+    "score": 40.37826667576763,
+    "prefill_median": 4332.101543592798,
+    "cap_hits": 0,
+    "skipped": null,
+    "not_eligible": []
+   },
+   {
+    "config": "e2_sglang_nextn5",
+    "proposals": 5,
+    "started": true,
+    "start_error": null,
+    "n_tune": 10,
+    "errors": 0,
+    "guard": false,
+    "mem_after_load_gib": 40.47,
+    "startup_s": 285.4,
+    "checks": [
+     9,
+     10
+    ],
+    "score": 35.63141190295513,
+    "prefill_median": 4544.7369972456245,
+    "cap_hits": 0,
+    "skipped": null,
+    "not_eligible": []
+   },
+   {
+    "config": "e2_sglang_dflash2",
+    "proposals": 7,
+    "started": true,
+    "start_error": null,
+    "n_tune": 10,
+    "errors": 0,
+    "guard": false,
+    "mem_after_load_gib": 31.1,
+    "startup_s": 317.5,
+    "checks": [
+     10,
+     10
+    ],
+    "score": 71.89750517973452,
+    "prefill_median": 4241.613502302344,
+    "cap_hits": 0,
+    "skipped": null,
+    "not_eligible": []
+   }
+  ],
+  "step2": null,
+  "step1_pick": "e2_sglang_dflash2",
+  "step1_tied": [
+   "e2_sglang_dflash2"
+  ],
+  "final": "e2_sglang_dflash2"
+ }
+}

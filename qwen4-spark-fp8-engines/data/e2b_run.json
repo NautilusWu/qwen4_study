@@ -1,0 +1,262 @@
+{
+ "picks": {
+  "V": "e2_vllm_mtp1",
+  "S": "e2_sglang_dflash2",
+  "R": "ref_q27_tf060_p1"
+ },
+ "orders": {
+  "1": [
+   "V",
+   "S",
+   "R"
+  ],
+  "2": [
+   "S",
+   "R",
+   "V"
+  ],
+  "3": [
+   "R",
+   "V",
+   "S"
+  ]
+ },
+ "blocks": [
+  {
+   "repeat": 1,
+   "engine": "V",
+   "config": "e2_vllm_mtp1",
+   "dir": "rep1_V_e2_vllm_mtp1",
+   "started": true,
+   "errors": 0,
+   "checks": {
+    "S1": [
+     29,
+     30
+    ],
+    "S3": [
+     12,
+     12
+    ],
+    "S4c2": [
+     30,
+     30
+    ],
+    "S4c4": [
+     28,
+     30
+    ],
+    "warmup": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "repeat": 1,
+   "engine": "S",
+   "config": "e2_sglang_dflash2",
+   "dir": "rep1_S_e2_sglang_dflash2",
+   "started": true,
+   "errors": 0,
+   "checks": {
+    "S1": [
+     28,
+     30
+    ],
+    "S3": [
+     12,
+     12
+    ],
+    "S4c2": [
+     28,
+     30
+    ],
+    "S4c4": [
+     28,
+     30
+    ],
+    "warmup": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "repeat": 1,
+   "engine": "R",
+   "config": "ref_q27_tf060_p1",
+   "dir": "rep1_R_ref_q27_tf060_p1",
+   "started": true,
+   "errors": 0,
+   "checks": {
+    "S1": [
+     29,
+     30
+    ],
+    "S3": [
+     12,
+     12
+    ],
+    "warmup": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "repeat": 1,
+   "engine": "R",
+   "config": "ref_q27_tf060_p4",
+   "dir": "rep1_R_ref_q27_tf060_p4",
+   "started": true,
+   "errors": 0,
+   "checks": {
+    "S4c2": [
+     28,
+     30
+    ],
+    "S4c4": [
+     29,
+     30
+    ],
+    "warmup": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "repeat": 2,
+   "engine": "S",
+   "config": "e2_sglang_dflash2",
+   "dir": "rep2_S_e2_sglang_dflash2",
+   "started": true,
+   "errors": 0,
+   "checks": {
+    "S1": [
+     28,
+     30
+    ],
+    "S3": [
+     12,
+     12
+    ],
+    "warmup": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "repeat": 2,
+   "engine": "R",
+   "config": "ref_q27_tf060_p1",
+   "dir": "rep2_R_ref_q27_tf060_p1",
+   "started": true,
+   "errors": 0,
+   "checks": {
+    "S1": [
+     27,
+     30
+    ],
+    "S3": [
+     11,
+     12
+    ],
+    "warmup": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "repeat": 2,
+   "engine": "V",
+   "config": "e2_vllm_mtp1",
+   "dir": "rep2_V_e2_vllm_mtp1",
+   "started": true,
+   "errors": 0,
+   "checks": {
+    "S1": [
+     30,
+     30
+    ],
+    "S3": [
+     12,
+     12
+    ],
+    "warmup": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "repeat": 3,
+   "engine": "R",
+   "config": "ref_q27_tf060_p1",
+   "dir": "rep3_R_ref_q27_tf060_p1",
+   "started": true,
+   "errors": 0,
+   "checks": {
+    "S1": [
+     28,
+     30
+    ],
+    "S3": [
+     11,
+     12
+    ],
+    "warmup": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "repeat": 3,
+   "engine": "V",
+   "config": "e2_vllm_mtp1",
+   "dir": "rep3_V_e2_vllm_mtp1",
+   "started": true,
+   "errors": 0,
+   "checks": {
+    "S1": [
+     28,
+     30
+    ],
+    "S3": [
+     12,
+     12
+    ],
+    "warmup": [
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "repeat": 3,
+   "engine": "S",
+   "config": "e2_sglang_dflash2",
+   "dir": "rep3_S_e2_sglang_dflash2",
+   "started": true,
+   "errors": 0,
+   "checks": {
+    "S1": [
+     28,
+     30
+    ],
+    "S3": [
+     12,
+     12
+    ],
+    "warmup": [
+     2,
+     2
+    ]
+   }
+  }
+ ]
+}

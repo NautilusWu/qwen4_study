@@ -1,0 +1,83 @@
+{
+ "name": "ref_q27_tf060_p1",
+ "engine": "TensorFold 0.6.0 (qwen38-tensorfold-repro:0.6.0-trace)",
+ "note": "Reference row: the Qwen3.8 series' recommended setup (Qwen3.8-27B NVFP4 + DFlash2 drafter), same container flags as that series; only port, container name, context and parallel differ. Sampling = the checkpoint's generation_config.json (same values as Qwen4's recommended thinking sampling).",
+ "model": "Qwen3.8-27B",
+ "port": 8120,
+ "container": "q4-bench-server",
+ "image": "qwen38-tensorfold-repro:0.6.0-trace",
+ "checkpoint": {
+  "target": "nvidia/Qwen3.8-27B-NVFP4@482ca0f3832238542f8f5295dde86b5f22711d80",
+  "drafter": "z-lab/Qwen3.8-27B-DFlash2@50307d4c4cde6860d4eee73e2547cd786fe8e8a4"
+ },
+ "docker_args": [
+  "--gpus",
+  "all",
+  "--ipc",
+  "host",
+  "--network",
+  "host",
+  "--cpuset-cpus",
+  "5-9,15-19",
+  "--memory",
+  "80g",
+  "--memory-swap",
+  "80g",
+  "--ulimit",
+  "memlock=-1",
+  "--ulimit",
+  "stack=67108864",
+  "-e",
+  "TENSORFOLD_KV_DTYPE=fp8",
+  "-e",
+  "TENSORFOLD_MEMORY_RESERVE_GIB=40",
+  "-e",
+  "TENSORFOLD_KV_POOL_GIB=0",
+  "-e",
+  "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True",
+  "-v",
+  "${HF_DIR}:/hf:ro",
+  "-v",
+  "${TF_CACHE_DIR}:/cache"
+ ],
+ "cmd": [
+  "tensorfold",
+  "serve",
+  "/hf/hub/models--nvidia--Qwen3.8-27B-NVFP4/snapshots/482ca0f3832238542f8f5295dde86b5f22711d80",
+  "--drafter",
+  "/hf/hub/models--z-lab--Qwen3.8-27B-DFlash2/snapshots/50307d4c4cde6860d4eee73e2547cd786fe8e8a4",
+  "--backend",
+  "cuda",
+  "--name",
+  "Qwen3.8-27B",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8120",
+  "--parallel",
+  "1",
+  "--context",
+  "163840",
+  "--temperature",
+  "1.0",
+  "--top-p",
+  "0.95",
+  "--top-k",
+  "20",
+  "--thinking",
+  "--prefill-fp8"
+ ],
+ "ready": "tensorfold",
+ "parallel": 1,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "request_extra": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  }
+ },
+ "mtp_stats": "none"
+}

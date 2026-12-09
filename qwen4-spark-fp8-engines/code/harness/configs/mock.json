@@ -1,0 +1,16 @@
+{
+ "name": "mock",
+ "engine": "mock",
+ "model": "mock",
+ "port": 8199,
+ "external": true,
+ "ready": "openai",
+ "parallel": 4,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "request_extra": {},
+ "mtp_stats": "none"
+}

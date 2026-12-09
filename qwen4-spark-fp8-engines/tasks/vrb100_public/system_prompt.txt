@@ -1,0 +1,1 @@
+Solve the problem independently. You have no tools. Follow the stated answer format. Put the answer on one final line starting with FINAL: followed by one valid JSON value. Use JSON integers for integers and double quotes for strings. You may reason before the final line.

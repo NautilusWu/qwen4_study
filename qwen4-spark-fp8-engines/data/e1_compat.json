@@ -1,0 +1,25 @@
+{
+ "note": "P1-E1-day0 compatibility check (2026-12-05, recorded only) and its greedy repeat control. Values as recorded in the locked plans' result sections; item lists: b = 5 public example tasks of Qwen3.8 Part 4 (sampled), c = 10 short prompts C03 C04 M03 M04 W03 W04 Z03 Z04 T03 T04 (greedy, 4,096 tokens), d = tool prompts T03-T08, f = four 128K long-context prompts.",
+ "day0": {
+  "vllm": {"level": "1 (recipe flags)", "startup_s_mtp_on": 240, "startup_s_mtp_off": 128, "mem_available_after_load_gib": 23.3,
+           "b_examples": [4, 5], "c_identical_on_vs_off": [0, 10], "c_checks_on": [9, 10], "c_checks_off": [9, 10],
+           "d_tool_calls": [6, 6], "f_128k": [4, 4], "gen_tok_s_mtp_on_b_c_f": [43.1, 41.4, 37.3], "gen_tok_s_mtp_off_c": 30.6,
+           "mtp_speedup_c": 1.35, "prefill_128k_tok_s": [1807, 2919], "tokens_per_verify": 2.72,
+           "b_failure": "ex_gcd_cpp: binary GCD dropped the common factor 2 (model error; reply complete)"},
+  "sglang": {"level": "1 (cookbook flags)", "startup_s_mtp_on": 413, "startup_s_mtp_off": 312, "mem_available_after_load_gib": 39.6,
+             "b_examples": [5, 5], "c_identical_on_vs_off": [0, 10], "c_checks_on": [9, 10], "c_checks_off": [9, 10],
+             "d_tool_calls": [6, 6], "f_128k": [4, 4], "gen_tok_s_mtp_on_b_c_f": [47.9, 47.2, 45.9], "gen_tok_s_mtp_off_c": 32.6,
+             "mtp_speedup_c": 1.45, "prefill_128k_tok_s": [3021, 4209], "tokens_per_verify": 2.64}
+ },
+ "repeat_control": {
+  "note": "Greedy, the 10 c prompts, fresh servers: MTP off x2 passes, then MTP on x2 passes. Counts = prompts with identical text out of 10; @ = first differing character.",
+  "vllm": {"off_new_vs_day0": "9/10 (C03 @7,124)", "off_pass1_vs_pass2": "9/10 (C03 @7,000)",
+           "on_new_vs_day0": "8/10 (C03 @6,924, W03 @7,996)", "on_pass1_vs_pass2": "8/10 (C03 @6,519, W03 @8,059)",
+           "on_vs_off": "0/10 (@17-620, the same positions as on day 0)", "checks": "9/10 in every pass (C03 fails)"},
+  "sglang": {"off_new_vs_day0": "2/10 (@69-680)", "off_pass1_vs_pass2": "0/10 (@18-645)",
+             "on_new_vs_day0": "0/10 (@65-852)", "on_pass1_vs_pass2": "0/10 (@26-852)",
+             "on_vs_off": "1/10", "checks": "9/10, except 10/10 in MTP-off pass 2 (C03 right)"},
+  "verdict_by_the_locked_rule": "both engines: greedy decoding is not text-reproducible even with MTP off, so the day-0 on/off differences cannot be attributed to MTP",
+  "post_hoc": "vLLM: reruns differ rarely and late, MTP on vs off differs 10/10 and early, so on vLLM MTP changes greedy output systematically. SGLang: greedy is nondeterministic even within one server."
+ }
+}
