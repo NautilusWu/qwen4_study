@@ -1,0 +1,76 @@
+{
+ "name": "fn_tf060_p4_low",
+ "engine": "TensorFold 0.6.0 (qwen38-tensorfold-repro:0.6.0-trace)",
+ "note": "Qwen3.8-Flash-Next as in the Qwen3.8 series Part 6 (code/flash_next.py): own MTP head (confidence 0.6, up to 6 drafts), bf16 KV, TensorFold's default memory reserve, no container memory limit; only port, container name, context (81,920) and parallel (4, as in Parts 12/PLAN_20) differ. Requests: Part 4's D2 fields (enable_thinking, reasoning_effort low) with the checkpoint's generation_config sampling (1.0/0.95/20). prewarm: grow every slot before the items (TF 0.6.0 multi-stream first-wave bug).",
+ "model": "Qwen3.8-Flash-Next",
+ "port": 8120,
+ "container": "q4-bench-server",
+ "image": "qwen38-tensorfold-repro:0.6.0-trace",
+ "checkpoint": {
+  "target": "local-inference-lab/Qwen3.8-Flash-Next-NVFP4@7c4f1bc1a2d6847e0cbc01ac6b823f00251de8dd"
+ },
+ "docker_args": [
+  "--gpus",
+  "all",
+  "--ipc",
+  "host",
+  "--network",
+  "host",
+  "--cpuset-cpus",
+  "5-9,15-19",
+  "--ulimit",
+  "memlock=-1",
+  "--ulimit",
+  "stack=67108864",
+  "-e",
+  "PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True",
+  "-v",
+  "${HF_DIR}:/hf:ro",
+  "-v",
+  "${TF_CACHE_DIR}:/cache"
+ ],
+ "cmd": [
+  "tensorfold",
+  "serve",
+  "/hf/hub/models--local-inference-lab--Qwen3.8-Flash-Next-NVFP4/snapshots/7c4f1bc1a2d6847e0cbc01ac6b823f00251de8dd",
+  "--backend",
+  "cuda",
+  "--name",
+  "Qwen3.8-Flash-Next",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8120",
+  "--parallel",
+  "4",
+  "--context",
+  "81920",
+  "--temperature",
+  "0",
+  "--top-p",
+  "1",
+  "--top-k",
+  "0",
+  "--thinking",
+  "--prefill-fp8",
+  "--mtp-confidence",
+  "0.6",
+  "--mtp-drafts",
+  "6"
+ ],
+ "ready": "tensorfold",
+ "parallel": 4,
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20
+ },
+ "request_extra": {
+  "chat_template_kwargs": {
+   "enable_thinking": true
+  },
+  "reasoning_effort": "low"
+ },
+ "mtp_stats": "none",
+ "prewarm": true
+}

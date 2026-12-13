@@ -119,3 +119,5 @@ Both setups on the day-0 images, one command each in [REPRODUCE.md](REPRODUCE.md
 | [scripts/recheck.sh](scripts/recheck.sh) | recompute every table and test and compare with `data/` |
 
 Code: MIT ([LICENSE](LICENSE)). The VRB problems keep their own licences (CC BY-SA 4.0, CC BY 4.0, Apache 2.0; see [LICENSES.md](tasks/vrb100_public/LICENSES.md)).
+
+**Next:** [Part 2](../qwen4-spark-vs-qwen38/) runs Qwen3.8-27B and Qwen3.8-Flash-Next under E3's conditions on VRB-100 and compares them problem by problem with this part's two Qwen4 rows.

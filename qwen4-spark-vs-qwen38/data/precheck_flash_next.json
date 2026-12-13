@@ -1,0 +1,57 @@
+{
+ "run1": {
+  "startup_s": 148.1,
+  "mem_after_load_gib": 36.96,
+  "negative_wave_prompt_tokens": [
+   247,
+   248,
+   249,
+   248
+  ],
+  "negative_wave_errors": 0,
+  "stopped": "calibration assertion failed (probe numbers of different token length); later steps not run",
+  "requests": "sampled"
+ },
+ "run2": {
+  "startup_s": 71.4,
+  "mem_after_load_gib": 37.93,
+  "negative_wave_prompt_tokens": [
+   246,
+   247,
+   248,
+   247
+  ],
+  "negative_wave_errors": 0,
+  "requests": "greedy",
+  "positive": {
+   "prewarm_errors": 0,
+   "wave_targets": [
+    246,
+    247,
+    248,
+    247
+   ],
+   "wave_prompt_tokens": [
+    246,
+    247,
+    248,
+    247
+   ],
+   "ok": true
+  },
+  "vrb_short_public": [
+   {
+    "id": "VRB-P013",
+    "tokens": 1669,
+    "finish": "stop",
+    "status": "correct"
+   },
+   {
+    "id": "VRB-P009",
+    "tokens": 1028,
+    "finish": "stop",
+    "status": "correct"
+   }
+  ]
+ }
+}

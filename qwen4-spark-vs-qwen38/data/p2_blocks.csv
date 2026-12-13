@@ -1,0 +1,5 @@
+block,n,engine,group,config,started,startup_s,mem_before_gib,mem_after_load_gib,items,makespan_s,energy_j,mean_power_w,min_mem_gib,cap_hits,timeouts,server_errors,guard_fired,alive_after,displays,display_checks,prewarm_errors,probe_wave_tokens,probe_ok
+b1_Q_g1,1,Q,1,ref_q27_tf060_p4,true,20.4,115.67,92.69,50,16396.59,1124528.30424318,68.58303717278838,79.24110412597656,14,0,0,false,true,0/On,275,,,
+b2_F_g1,2,F,1,fn_tf060_p4_low,true,71.4,115.49,37.65,50,14251.74,478830.76241632015,33.59804747076916,28.244049072265625,4,0,0,false,true,0/On,240,0,246 247 248 247,true
+b3_F_g2,3,F,2,fn_tf060_p4_low,true,73.4,115.78,37.53,50,13549.53,446001.1191264461,32.916355361047195,27.85309600830078,7,0,0,false,true,0/On,228,0,246 247 248 247,true
+b4_Q_g2,4,Q,2,ref_q27_tf060_p4,true,20.4,115.23,92.23,50,16519.48,1108408.5765923783,67.09705545042237,79.28547286987305,15,0,0,false,true,0/On,277,,,
