@@ -1,0 +1,38 @@
+{
+ "q4_fp8_nightly_l1": {
+  "mem_before_gib": 115.18,
+  "mem_after_load_gib": 22.24,
+  "kv_tokens": 1402290,
+  "effort": {
+   "marker_xhigh": true,
+   "marker_high": true,
+   "len_xhigh": 79,
+   "len_high": 78,
+   "asked_ids": true,
+   "real_prompt_tokens": 79,
+   "real_ids_returned": true,
+   "real_ids_equal_xhigh": true,
+   "verified": true
+  },
+  "m03": {
+   "error": null,
+   "finish": "stop",
+   "completion_tokens": 513,
+   "n_chunks": 187,
+   "timeline_points": 1,
+   "t_end": 10.24040325731039,
+   "gen_tok_s": 50.79731591177726
+  },
+  "t01": {
+   "error": null,
+   "http_status": 200,
+   "finish": "tool_calls",
+   "tool_calls": 1
+  },
+  "clients_cap_preview": 21,
+  "problems": [],
+  "guard_fired": false,
+  "alive_at_end": true,
+  "startup_s": 204.0
+ }
+}

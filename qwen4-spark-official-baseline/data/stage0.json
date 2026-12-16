@@ -1,0 +1,515 @@
+{
+ "results_attempt2/inkling": {
+  "pass": false,
+  "concurrency": null,
+  "attempts": [
+   {
+    "config": "inkling_vllm_l1",
+    "start_wall": 1796974755.5190556,
+    "end_wall": 1796976010.243954,
+    "mem_before_gib": 115.92,
+    "mem_after_load_gib": 17.71,
+    "guard_fired": false,
+    "container_state_end": "true 0",
+    "alive_after_checks": true,
+    "n_request_errors": 2,
+    "why_not": [],
+    "startup_s": 151.2,
+    "image_id": "sha256:44823ea592603023834d9b5985f0c6a1f8b4c6568ce715472bfcb58327523b7b",
+    "repo_digests": [
+     "vllm/vllm-openai@sha256:88e0b17b1e873f6a14b69af9977a8ccf7da3e1ed8910c4f15b74b0cde4c308e4"
+    ],
+    "checks": {
+     "t": {
+      "marker": "Thinking effort level: 0.99",
+      "found": true,
+      "prompt_tokens": 68,
+      "max_model_len": 262144
+     },
+     "b": {
+      "n": 5,
+      "errors": 0,
+      "answered": 5,
+      "correct": 5
+     },
+     "f": {
+      "n": 4,
+      "errors": 0,
+      "produced": 4
+     },
+     "w": {
+      "error": null,
+      "cancelled": false,
+      "prompt_tokens": 254008,
+      "completion_tokens": 630,
+      "finish": "stop",
+      "t_first": 153.63892301544547,
+      "gen_tok_s": 31.05934789716356
+     },
+     "r": {
+      "c4_same_as_seq": 0
+     }
+    },
+    "scan": {
+     "chosen": null,
+     "rule": "highest level until doubling gains < 5%",
+     "levels": [
+      {
+       "clients": 1,
+       "requests": 6,
+       "tokens": 15788,
+       "tok_s": 52.63,
+       "errors": 1,
+       "min_mem_gib": 17.02682113647461
+      }
+     ]
+    },
+    "kv_tokens": 1389625
+   }
+  ]
+ },
+ "results/fn": {
+  "pass": false,
+  "concurrency": null,
+  "attempts": [
+   {
+    "config": "fn_fp4l_vllm_l1",
+    "start_wall": 1796985327.0650506,
+    "end_wall": 1796985336.1167293,
+    "mem_before_gib": 115.98,
+    "guard_fired": false,
+    "start_error": "RuntimeError: server did not start (running=false)",
+    "oom_killed_exit": "false 2",
+    "container_state_end": "false 0",
+    "n_request_errors": 0,
+    "checks": {}
+   },
+   {
+    "config": "fn_fp4l_b12x_l2",
+    "start_wall": 1796985428.2843356,
+    "end_wall": 1796985472.3852434,
+    "mem_before_gib": 115.87,
+    "guard_fired": false,
+    "start_error": "RuntimeError: server did not start (running=false)",
+    "oom_killed_exit": "false 1",
+    "container_state_end": "false 0",
+    "n_request_errors": 0,
+    "checks": {}
+   },
+   {
+    "config": "fn_fp4l_b12x_l3",
+    "start_wall": 1796985472.4132907,
+    "end_wall": 1796985503.4817352,
+    "mem_before_gib": 115.58,
+    "guard_fired": false,
+    "start_error": "RuntimeError: server did not start (running=false)",
+    "oom_killed_exit": "false 1",
+    "container_state_end": "false 0",
+    "n_request_errors": 0,
+    "checks": {}
+   }
+  ]
+ },
+ "results/inkling": {
+  "pass": true,
+  "concurrency": 32,
+  "config": "inkling_vllm_l1",
+  "b_correct": 5,
+  "attempts": [
+   {
+    "config": "inkling_vllm_l1",
+    "start_wall": 1796976301.203878,
+    "end_wall": 1796979133.5108857,
+    "mem_before_gib": 116.03,
+    "mem_after_load_gib": 18.11,
+    "guard_fired": false,
+    "container_state_end": "true 0",
+    "alive_after_checks": true,
+    "n_request_errors": 1,
+    "why_not": [],
+    "startup_s": 181.6,
+    "image_id": "sha256:44823ea592603023834d9b5985f0c6a1f8b4c6568ce715472bfcb58327523b7b",
+    "repo_digests": [
+     "vllm/vllm-openai@sha256:88e0b17b1e873f6a14b69af9977a8ccf7da3e1ed8910c4f15b74b0cde4c308e4"
+    ],
+    "checks": {
+     "t": {
+      "marker": "Thinking effort level: 0.99",
+      "found": true,
+      "prompt_tokens": 68,
+      "max_model_len": 262144
+     },
+     "b": {
+      "n": 5,
+      "errors": 0,
+      "answered": 5,
+      "correct": 5
+     },
+     "f": {
+      "n": 4,
+      "errors": 0,
+      "produced": 4
+     },
+     "w": {
+      "error": null,
+      "cancelled": false,
+      "prompt_tokens": 254008,
+      "completion_tokens": 630,
+      "finish": "stop",
+      "t_first": 155.66654072329402,
+      "gen_tok_s": 30.882694991455622
+     },
+     "r": {
+      "c4_same_as_seq": 0
+     }
+    },
+    "scan": {
+     "chosen": 32,
+     "rule": "highest level until doubling gains < 5%",
+     "levels": [
+      {
+       "clients": 1,
+       "requests": 5,
+       "tokens": 15947,
+       "tok_s": 53.16,
+       "errors": 0,
+       "min_mem_gib": 16.837066650390625
+      },
+      {
+       "clients": 2,
+       "requests": 13,
+       "tokens": 22132,
+       "tok_s": 73.77,
+       "errors": 0,
+       "min_mem_gib": 16.834144592285156
+      },
+      {
+       "clients": 4,
+       "requests": 18,
+       "tokens": 31515,
+       "tok_s": 105.05,
+       "errors": 0,
+       "min_mem_gib": 16.804702758789062
+      },
+      {
+       "clients": 8,
+       "requests": 24,
+       "tokens": 46429,
+       "tok_s": 154.76,
+       "errors": 0,
+       "min_mem_gib": 16.8173828125
+      },
+      {
+       "clients": 16,
+       "requests": 48,
+       "tokens": 77224,
+       "tok_s": 257.41,
+       "errors": 0,
+       "min_mem_gib": 16.824546813964844
+      },
+      {
+       "clients": 32,
+       "requests": 79,
+       "tokens": 117650,
+       "tok_s": 392.17,
+       "errors": 0,
+       "min_mem_gib": 16.575218200683594
+      }
+     ]
+    },
+    "kv_tokens": 1398559
+   }
+  ]
+ },
+ "results/q27": {
+  "pass": true,
+  "concurrency": 32,
+  "config": "q27_bf16_vllm_l1",
+  "b_correct": 5,
+  "attempts": [
+   {
+    "config": "q27_bf16_vllm_l1",
+    "start_wall": 1796979315.038164,
+    "end_wall": 1796985145.5516236,
+    "mem_before_gib": 116.07,
+    "mem_after_load_gib": 16.78,
+    "guard_fired": false,
+    "container_state_end": "true 0",
+    "alive_after_checks": true,
+    "n_request_errors": 0,
+    "why_not": [],
+    "startup_s": 181.8,
+    "image_id": "sha256:44823ea592603023834d9b5985f0c6a1f8b4c6568ce715472bfcb58327523b7b",
+    "repo_digests": [
+     "vllm/vllm-openai@sha256:88e0b17b1e873f6a14b69af9977a8ccf7da3e1ed8910c4f15b74b0cde4c308e4"
+    ],
+    "checks": {
+     "t": {
+      "marker": "Reasoning effort is set to xhigh",
+      "found": true,
+      "prompt_tokens": 104,
+      "max_model_len": 262144
+     },
+     "b": {
+      "n": 5,
+      "errors": 0,
+      "answered": 5,
+      "correct": 5
+     },
+     "f": {
+      "n": 4,
+      "errors": 0,
+      "produced": 4
+     },
+     "w": {
+      "error": null,
+      "cancelled": false,
+      "prompt_tokens": 253984,
+      "completion_tokens": 275,
+      "finish": "stop",
+      "t_first": 349.31995034683496,
+      "gen_tok_s": 6.325052160364437
+     },
+     "r": {
+      "c4_same_as_seq": 0
+     }
+    },
+    "scan": {
+     "chosen": 32,
+     "rule": "highest level until doubling gains < 5%",
+     "levels": [
+      {
+       "clients": 1,
+       "requests": 1,
+       "tokens": 2323,
+       "tok_s": 7.74,
+       "errors": 0,
+       "min_mem_gib": 16.289634704589844
+      },
+      {
+       "clients": 2,
+       "requests": 3,
+       "tokens": 5679,
+       "tok_s": 18.93,
+       "errors": 0,
+       "min_mem_gib": 16.314697265625
+      },
+      {
+       "clients": 4,
+       "requests": 8,
+       "tokens": 10980,
+       "tok_s": 36.6,
+       "errors": 0,
+       "min_mem_gib": 16.263015747070312
+      },
+      {
+       "clients": 8,
+       "requests": 18,
+       "tokens": 19761,
+       "tok_s": 65.87,
+       "errors": 0,
+       "min_mem_gib": 16.28026580810547
+      },
+      {
+       "clients": 16,
+       "requests": 33,
+       "tokens": 34099,
+       "tok_s": 113.66,
+       "errors": 0,
+       "min_mem_gib": 16.13105010986328
+      },
+      {
+       "clients": 32,
+       "requests": 63,
+       "tokens": 55549,
+       "tok_s": 185.16,
+       "errors": 0,
+       "min_mem_gib": 16.12403106689453
+      }
+     ]
+    },
+    "kv_tokens": 607483
+   }
+  ]
+ },
+ "results_fn_sec/fn": {
+  "pass": false,
+  "concurrency": null,
+  "attempts": [
+   {
+    "config": "fn_fp4l_b12x_l2_iou",
+    "start_wall": 1797201864.137579,
+    "end_wall": 1797202054.2805147,
+    "mem_before_gib": 115.11,
+    "guard_fired": true,
+    "start_error": "RuntimeError: server did not start (running=)",
+    "oom_killed_exit": "",
+    "container_state_end": "",
+    "n_request_errors": 0,
+    "checks": {}
+   },
+   {
+    "config": "fn_fp4l_b12x_l3_iou",
+    "start_wall": 1797202054.299996,
+    "end_wall": 1797202232.425986,
+    "mem_before_gib": 114.55,
+    "guard_fired": true,
+    "start_error": "RuntimeError: server did not start (running=)",
+    "oom_killed_exit": "",
+    "container_state_end": "",
+    "n_request_errors": 0,
+    "checks": {}
+   }
+  ]
+ },
+ "results_fn_r2/fn": {
+  "pass": false,
+  "concurrency": null,
+  "attempts": [
+   {
+    "config": "fn_r2_b12x_l2",
+    "start_wall": 1797374799.7512674,
+    "end_wall": 1797374979.843692,
+    "mem_before_gib": 115.06,
+    "guard_fired": true,
+    "start_error": "RuntimeError: server did not start (running=)",
+    "oom_killed_exit": "",
+    "container_state_end": "",
+    "n_request_errors": 0,
+    "checks": {}
+   },
+   {
+    "config": "fn_r2_b12x_l3",
+    "start_wall": 1797374979.8627822,
+    "end_wall": 1797375159.9657278,
+    "mem_before_gib": 115.05,
+    "guard_fired": true,
+    "start_error": "RuntimeError: server did not start (running=false)",
+    "oom_killed_exit": "false 137",
+    "container_state_end": "false 0",
+    "n_request_errors": 0,
+    "checks": {}
+   }
+  ]
+ },
+ "results_q4/q4": {
+  "pass": true,
+  "concurrency": 32,
+  "config": "q4_fp8_nightly_l1",
+  "b_correct": 5,
+  "a3_concurrency": {
+   "rule": "min(scan choice, floor(KV tokens / 65,536)), at least 1 (ADDENDUM.md, user b)",
+   "scan_choice": 32,
+   "kv_tokens": 1495657,
+   "kv_lines": 1,
+   "per_item_tokens": 65536,
+   "kv_cap": 22,
+   "clients": 22
+  },
+  "attempts": [
+   {
+    "config": "q4_fp8_nightly_l1",
+    "start_wall": 1797376324.0760345,
+    "end_wall": 1797378985.5003755,
+    "mem_before_gib": 115.49,
+    "mem_after_load_gib": 21.95,
+    "guard_fired": false,
+    "container_state_end": "true 0",
+    "alive_after_checks": true,
+    "n_request_errors": 0,
+    "why_not": [],
+    "startup_s": 191.7,
+    "image_id": "sha256:44823ea592603023834d9b5985f0c6a1f8b4c6568ce715472bfcb58327523b7b",
+    "repo_digests": [
+     "vllm/vllm-openai@sha256:88e0b17b1e873f6a14b69af9977a8ccf7da3e1ed8910c4f15b74b0cde4c308e4"
+    ],
+    "checks": {
+     "t": {
+      "marker": "Reasoning effort is set to xhigh",
+      "found": true,
+      "prompt_tokens": 79,
+      "max_model_len": 262144
+     },
+     "b": {
+      "n": 5,
+      "errors": 0,
+      "answered": 5,
+      "correct": 5
+     },
+     "f": {
+      "n": 4,
+      "errors": 0,
+      "produced": 4
+     },
+     "w": {
+      "error": null,
+      "cancelled": false,
+      "prompt_tokens": 253984,
+      "completion_tokens": 1426,
+      "finish": "stop",
+      "t_first": 80.35187620390207,
+      "gen_tok_s": 44.870889847964825
+     },
+     "r": {
+      "c4_same_as_seq": 0
+     }
+    },
+    "scan": {
+     "chosen": 32,
+     "rule": "highest level until doubling gains < 5%",
+     "levels": [
+      {
+       "clients": 1,
+       "requests": 9,
+       "tokens": 12798,
+       "tok_s": 42.66,
+       "errors": 0,
+       "min_mem_gib": 20.657196044921875
+      },
+      {
+       "clients": 2,
+       "requests": 16,
+       "tokens": 19723,
+       "tok_s": 65.74,
+       "errors": 0,
+       "min_mem_gib": 20.553863525390625
+      },
+      {
+       "clients": 4,
+       "requests": 17,
+       "tokens": 26353,
+       "tok_s": 87.84,
+       "errors": 0,
+       "min_mem_gib": 20.53543472290039
+      },
+      {
+       "clients": 8,
+       "requests": 30,
+       "tokens": 35496,
+       "tok_s": 118.32,
+       "errors": 0,
+       "min_mem_gib": 20.524765014648438
+      },
+      {
+       "clients": 16,
+       "requests": 50,
+       "tokens": 52174,
+       "tok_s": 173.91,
+       "errors": 0,
+       "min_mem_gib": 20.525177001953125
+      },
+      {
+       "clients": 32,
+       "requests": 86,
+       "tokens": 80219,
+       "tok_s": 267.4,
+       "errors": 0,
+       "min_mem_gib": 20.482898712158203
+      }
+     ]
+    },
+    "kv_tokens": 1495657
+   }
+  ]
+ }
+}

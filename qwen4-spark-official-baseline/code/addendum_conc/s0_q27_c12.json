@@ -1,0 +1,21 @@
+{
+ "model": "q27",
+ "attempts": [
+  {
+   "config": "q27_bf16_vllm_l1",
+   "started": true,
+   "error": null,
+   "oom": null,
+   "guard": false,
+   "why_not": [],
+   "image": [
+    "vllm/vllm-openai@sha256:88e0b17b1e873f6a14b69af9977a8ccf7da3e1ed8910c4f15b74b0cde4c308e4"
+   ]
+  }
+ ],
+ "pass": true,
+ "concurrency": 12,
+ "config": "q27_bf16_vllm_l1",
+ "b_correct": 5,
+ "addendum": "A2: concurrency 32 -> 12 (KV-aware); everything else copied from s0/results/q27/s0.json"
+}

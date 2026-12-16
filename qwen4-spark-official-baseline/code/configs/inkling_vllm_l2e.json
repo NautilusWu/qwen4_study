@@ -1,0 +1,78 @@
+{
+ "name": "inkling_vllm_l2e",
+ "engine": "vLLM (vllm-openai:nightly-20261210)",
+ "note": "vLLM recipe thinkingmachines/Inkling-2-Mini (TP1, inkling reasoning parser, DSpark 7 probabilistic; DGX Spark capped at 262,144); sampling = generation_config (temperature 1.0 only); effort 0.99 = the template's xhigh/max.",
+ "model": "Inkling-2-Mini",
+ "port": 8120,
+ "container": "sb-server",
+ "image": "vllm-openai:nightly-20261210",
+ "checkpoint": {
+  "target": "thinkingmachines/Inkling-2-Mini@fcd43a4241eb71e9f56f5f4d4bb125438cc613d9"
+ },
+ "docker_args": [
+  "--gpus",
+  "all",
+  "--ipc",
+  "host",
+  "--network",
+  "host",
+  "--cpuset-cpus",
+  "5-9,15-19",
+  "--shm-size",
+  "16g",
+  "--ulimit",
+  "memlock=-1",
+  "--ulimit",
+  "stack=67108864",
+  "-e",
+  "HF_HUB_OFFLINE=1",
+  "-e",
+  "TRANSFORMERS_OFFLINE=1",
+  "-e",
+  "VLLM_ENGINE_READY_TIMEOUT_S=1800",
+  "-v",
+  "${HF_DIR}:/hf:ro",
+  "-v",
+  "${SB_CACHE_DIR}/inkling/vllm:/root/.cache/vllm",
+  "-v",
+  "${SB_CACHE_DIR}/inkling/flashinfer:/root/.cache/flashinfer",
+  "-v",
+  "${SB_CACHE_DIR}/inkling/triton:/root/.triton",
+  "-v",
+  "${SB_CACHE_DIR}/inkling/b12x:/root/.cache/b12x"
+ ],
+ "cmd": [
+  "/hf/extra/thinkingmachines/Inkling-2-Mini-fcd43a42",
+  "--served-model-name",
+  "Inkling-2-Mini",
+  "--host",
+  "127.0.0.1",
+  "--port",
+  "8120",
+  "--tensor-parallel-size",
+  "1",
+  "--reasoning-parser",
+  "inkling",
+  "--speculative-config",
+  "{\"method\": \"dspark\", \"num_speculative_tokens\": 7, \"draft_sample_method\": \"probabilistic\"}",
+  "--max-model-len",
+  "262144",
+  "--max-num-seqs",
+  "32",
+  "--gpu-memory-utilization",
+  "0.8",
+  "--enforce-eager"
+ ],
+ "ready": "openai",
+ "parallel": 32,
+ "sampling": {
+  "temperature": 1.0
+ },
+ "request_extra": {
+  "chat_template_kwargs": {
+   "reasoning_effort": 0.99
+  }
+ },
+ "template_marker": "Thinking effort level: 0.99",
+ "metrics_path": "/metrics"
+}

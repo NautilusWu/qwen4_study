@@ -1,0 +1,105 @@
+{
+ "inkling": {
+  "correct": 72,
+  "output_tokens": 7659735,
+  "tokens_per_correct": 106385,
+  "mean_tokens_per_item": 76597,
+  "ttft_over_60s": 19,
+  "kv_tokens": 1390312,
+  "clients": 32
+ },
+ "q27": {
+  "correct": 71,
+  "output_tokens": 5468116,
+  "tokens_per_correct": 77016,
+  "mean_tokens_per_item": 54681,
+  "ttft_over_60s": 65,
+  "kv_tokens": 594925,
+  "clients": 32
+ },
+ "q27_c12": {
+  "correct": 69,
+  "output_tokens": 5268313,
+  "tokens_per_correct": 76352,
+  "mean_tokens_per_item": 52683,
+  "ttft_over_60s": 13,
+  "kv_tokens": 627889,
+  "clients": 12
+ },
+ "q4": {
+  "correct": 62,
+  "output_tokens": 6021471,
+  "tokens_per_correct": 97121,
+  "mean_tokens_per_item": 60215,
+  "ttft_over_60s": 47,
+  "kv_tokens": 1353812,
+  "clients": 22
+ },
+ "q4_kv_one_request_pct": [
+  2.4
+ ],
+ "q4_kv_22_requests_pct": 52.6,
+ "q4_kv_tokens_by_start": {
+  "smoke": 1402290,
+  "stage0": 1495657,
+  "vrb": 1353812
+ },
+ "flash_next_memory": {
+  "fn_fp4l_b12x_l2": {
+   "samples": 43,
+   "start_gib": 115.76,
+   "min_gib": 110.11,
+   "first_below_12_s": null
+  },
+  "fn_fp4l_b12x_l2_iou": {
+   "samples": 187,
+   "start_gib": 114.97,
+   "min_gib": 7.92,
+   "first_below_12_s": 186.114,
+   "plateau_gib_10s_before": 34.5,
+   "drop_start_s": 180.11
+  },
+  "fn_fp4l_b12x_l3": {
+   "samples": 30,
+   "start_gib": 115.27,
+   "min_gib": 110.05,
+   "first_below_12_s": null
+  },
+  "fn_fp4l_b12x_l3_iou": {
+   "samples": 175,
+   "start_gib": 114.27,
+   "min_gib": 7.53,
+   "first_below_12_s": 175.061,
+   "plateau_gib_10s_before": 34.46,
+   "drop_start_s": 173.06
+  },
+  "fn_fp4l_vllm_l1": {
+   "samples": 8,
+   "start_gib": 115.75,
+   "min_gib": 115.28,
+   "first_below_12_s": null
+  },
+  "fn_r2_b12x_l2": {
+   "samples": 177,
+   "start_gib": 114.93,
+   "min_gib": 8.1,
+   "first_below_12_s": 176.076,
+   "plateau_gib_10s_before": 34.82,
+   "drop_start_s": 171.073
+  },
+  "fn_r2_b12x_l3": {
+   "samples": 177,
+   "start_gib": 114.76,
+   "min_gib": 5.86,
+   "first_below_12_s": 177.092,
+   "plateau_gib_10s_before": 34.86,
+   "drop_start_s": 174.091,
+   "weights_loaded_s": 139.7
+  }
+ },
+ "medians_tokens_per_item": {
+  "inkling": 55911.5,
+  "q27": 39557.5,
+  "q4": 47449.0
+ }
+}

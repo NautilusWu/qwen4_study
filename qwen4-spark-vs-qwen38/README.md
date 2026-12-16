@@ -109,3 +109,5 @@ VRB-100 v1.0.0, as in Part 1: the author's own set of 100 verifiable reasoning p
 The Qwen4 rows, the 27B greedy reference and the 40 public problems come from Part 1's folder next to this one; `code/tables.py` reads them from there.
 
 Code: MIT ([LICENSE](LICENSE)).
+
+**Next:** [Part 3](../qwen4-spark-official-baseline/) runs each model as its makers ship it (official checkpoint and serving recipe, highest thinking level, no output cap) on VRB-100: Inkling 2 Mini, Qwen3.8-27B and Qwen4-35B-A3B, and explains why Qwen3.8-Flash-Next never started.
