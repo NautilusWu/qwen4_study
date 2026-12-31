@@ -1,0 +1,297 @@
+{
+ "a3": {
+  "filled": [
+   "VRB-D015",
+   "VRB-P018",
+   "VRB-P029"
+  ],
+  "filled_right": 0,
+  "over_128k": 6,
+  "tokens": 6021471,
+  "repeat_mean": 0.06360989942608858,
+  "repeat_median": 0.028992927235530166,
+  "repeat_filled": {
+   "VRB-D015": [
+    0.177,
+    0.241
+   ],
+   "VRB-P018": [
+    0.352,
+    0.471
+   ],
+   "VRB-P029": [
+    0.985,
+    1.0
+   ]
+  }
+ },
+ "b0": {
+  "filled": [
+   "VRB-D015",
+   "VRB-D016",
+   "VRB-H033",
+   "VRB-P006",
+   "VRB-P029"
+  ],
+  "filled_right": 0,
+  "over_128k": 13,
+  "tokens": 6843303,
+  "repeat_mean": 0.06695835448368148,
+  "repeat_median": 0.03588485145873774,
+  "repeat_filled": {
+   "VRB-D015": [
+    0.28,
+    0.353
+   ],
+   "VRB-D016": [
+    0.215,
+    0.221
+   ],
+   "VRB-H033": [
+    0.364,
+    0.277
+   ],
+   "VRB-P006": [
+    0.295,
+    0.432
+   ],
+   "VRB-P029": [
+    0.955,
+    1.0
+   ]
+  }
+ },
+ "b1": {
+  "filled": [
+   "VRB-P038"
+  ],
+  "filled_right": 0,
+  "over_128k": 10,
+  "tokens": 5905504,
+  "repeat_mean": 0.05356343134533285,
+  "repeat_median": 0.03098199854427719,
+  "repeat_filled": {
+   "VRB-P038": [
+    0.111,
+    0.169
+   ]
+  }
+ },
+ "b2": {
+  "filled": [
+   "VRB-D016",
+   "VRB-H037"
+  ],
+  "filled_right": 0,
+  "over_128k": 11,
+  "tokens": 6516870,
+  "repeat_mean": 0.055581931839381135,
+  "repeat_median": 0.0321780081733054,
+  "repeat_filled": {
+   "VRB-D016": [
+    0.313,
+    0.208
+   ],
+   "VRB-H037": [
+    0.259,
+    0.459
+   ]
+  }
+ },
+ "opt": {
+  "filled": [
+   "VRB-H033"
+  ],
+  "filled_right": 0,
+  "over_128k": 13,
+  "tokens": 6348388,
+  "repeat_mean": 0.051019799585415124,
+  "repeat_median": 0.03177889484293766,
+  "repeat_filled": {
+   "VRB-H033": [
+    0.505,
+    0.391
+   ]
+  }
+ },
+ "b3": {
+  "filled": [
+   "VRB-P018",
+   "VRB-P038"
+  ],
+  "filled_right": 0,
+  "over_128k": 12,
+  "tokens": 6571412,
+  "repeat_mean": 0.10288569449013847,
+  "repeat_median": 0.0639036447928947,
+  "repeat_filled": {
+   "VRB-P018": [
+    0.517,
+    0.519
+   ],
+   "VRB-P038": [
+    0.354,
+    0.437
+   ]
+  }
+ },
+ "new": {
+  "filled": [
+   "VRB-D015",
+   "VRB-D016",
+   "VRB-D018",
+   "VRB-H030",
+   "VRB-H033",
+   "VRB-P003",
+   "VRB-P006",
+   "VRB-P018",
+   "VRB-P021"
+  ],
+  "filled_right": 0,
+  "over_128k": 17,
+  "tokens": 7467933,
+  "repeat_mean": 0.0740787925218875,
+  "repeat_median": 0.0354713199652027,
+  "repeat_filled": {
+   "VRB-D015": [
+    0.291,
+    0.423
+   ],
+   "VRB-D016": [
+    0.171,
+    0.294
+   ],
+   "VRB-D018": [
+    0.458,
+    0.451
+   ],
+   "VRB-H030": [
+    0.189,
+    0.332
+   ],
+   "VRB-H033": [
+    0.565,
+    0.684
+   ],
+   "VRB-P003": [
+    0.087,
+    0.091
+   ],
+   "VRB-P006": [
+    0.384,
+    0.488
+   ],
+   "VRB-P018": [
+    0.312,
+    0.398
+   ],
+   "VRB-P021": [
+    0.258,
+    0.303
+   ]
+  }
+ },
+ "filled vs B2 + B2-opt": {
+  "new": 9,
+  "ref_total": 3,
+  "ref_runs": 2,
+  "p_one_sided": 0.003855554991052628
+ },
+ "filled vs official FP8 twice": {
+  "new": 9,
+  "ref_total": 8,
+  "ref_runs": 2,
+  "p_one_sided": 0.07547522609213374
+ },
+ "filled vs all five without a confirmed loss": {
+  "new": 9,
+  "ref_total": 12,
+  "ref_runs": 5,
+  "p_one_sided": 0.004243560494012332
+ },
+ "speed 79 untrained items": {
+  "tok_s": {
+   "ratio": 1.252625519860684,
+   "lo": 1.2089690094305932,
+   "hi": 1.2978584899750722,
+   "n": 79,
+   "faster": 77
+  },
+  "ms_step": {
+   "ratio": 1.1427036733489027,
+   "lo": 1.130686371110627,
+   "hi": 1.1548486993811287,
+   "n": 79,
+   "faster": 77
+  },
+  "tok_step": {
+   "ratio": 1.096194533259559,
+   "lo": 1.047548384801918,
+   "hi": 1.1470997160435337,
+   "n": 79,
+   "faster": 48
+  }
+ },
+ "pooled 79 untrained items": {
+  "new": 195.58137272336202,
+  "opt": 151.94342186941438,
+  "b2": 129.78160189862118
+ },
+ "speed without items where either run filled the window": {
+  "tok_s": {
+   "ratio": 1.2229403017418754,
+   "lo": 1.1833500406120179,
+   "hi": 1.2638550980663399,
+   "n": 72,
+   "faster": 70
+  },
+  "ms_step": {
+   "ratio": 1.1528843312006447,
+   "lo": 1.1430747367884095,
+   "hi": 1.1627781092094862,
+   "n": 72,
+   "faster": 72
+  },
+  "tok_step": {
+   "ratio": 1.0607658276249383,
+   "lo": 1.0183330585704435,
+   "hi": 1.104966721434373,
+   "n": 72,
+   "faster": 41
+  }
+ },
+ "pooled without items where either run filled the window": {
+  "new": 179.45129151759252,
+  "opt": 150.22384252158136,
+  "b2": 126.66715594105689
+ },
+ "speed of those, both replies with < 10% repeats": {
+  "tok_s": {
+   "ratio": 1.2112479815277553,
+   "lo": 1.1763138111564684,
+   "hi": 1.2472196269741076,
+   "n": 62,
+   "faster": 61
+  },
+  "ms_step": {
+   "ratio": 1.1566974950863294,
+   "lo": 1.1480471731133066,
+   "hi": 1.1654129956269137,
+   "n": 62,
+   "faster": 62
+  },
+  "tok_step": {
+   "ratio": 1.0471605468786414,
+   "lo": 1.0100984210956243,
+   "hi": 1.0855825413030393,
+   "n": 62,
+   "faster": 35
+  }
+ },
+ "pooled of those, both replies with < 10% repeats": {
+  "new": 168.8059125403564,
+  "opt": 142.63780829101657,
+  "b2": 123.07345721709382
+ },
+ "tok_step at equal repetition, new/opt": 1.0559808410262332
+}

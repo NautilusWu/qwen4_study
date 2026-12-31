@@ -1,0 +1,267 @@
+{
+ "b0": {
+  "correct": 51,
+  "wilson": [
+   41,
+   61
+  ],
+  "tok_s_79": 49.9,
+  "tok_s_79_without_filled": 47.7,
+  "tok_s_100": 50.2,
+  "hours": 37.85,
+  "minutes_per_correct": 44.53,
+  "filled_window": 5,
+  "output_tokens_per_correct": 134182,
+  "times_official_tok_s": null,
+  "points_against_both_official_runs": null
+ },
+ "b1": {
+  "correct": 57,
+  "wilson": [
+   47,
+   66
+  ],
+  "tok_s_79": 112.8,
+  "tok_s_79_without_filled": 111.9,
+  "tok_s_100": 111.9,
+  "hours": 14.67,
+  "minutes_per_correct": 15.44,
+  "filled_window": 1,
+  "output_tokens_per_correct": 103605,
+  "times_official_tok_s": [
+   2.35,
+   2.29,
+   2.42
+  ],
+  "points_against_both_official_runs": [
+   0.5,
+   -8.4,
+   9.4
+  ]
+ },
+ "b2": {
+  "correct": 54,
+  "wilson": [
+   44,
+   63
+  ],
+  "tok_s_79": 129.8,
+  "tok_s_79_without_filled": 126.4,
+  "tok_s_100": 129.4,
+  "hours": 14.0,
+  "minutes_per_correct": 15.55,
+  "filled_window": 2,
+  "output_tokens_per_correct": 120683,
+  "times_official_tok_s": [
+   2.67,
+   2.6,
+   2.74
+  ],
+  "points_against_both_official_runs": [
+   -2.5,
+   -12.0,
+   7.0
+  ]
+ },
+ "b3": {
+  "correct": 36,
+  "wilson": [
+   27,
+   46
+  ],
+  "tok_s_79": 180.7,
+  "tok_s_79_without_filled": 178.7,
+  "tok_s_100": 179.6,
+  "hours": 10.17,
+  "minutes_per_correct": 16.95,
+  "filled_window": 2,
+  "output_tokens_per_correct": 182539,
+  "times_official_tok_s": [
+   3.83,
+   3.66,
+   4.02
+  ],
+  "points_against_both_official_runs": [
+   -20.5,
+   -29.3,
+   -11.7
+  ]
+ },
+ "b2opt": {
+  "correct": 61,
+  "wilson": [
+   51,
+   70
+  ],
+  "tok_s_79": 151.9,
+  "tok_s_79_without_filled": 149.6,
+  "tok_s_100": 151.7,
+  "hours": 11.62,
+  "minutes_per_correct": 11.43,
+  "filled_window": 1,
+  "output_tokens_per_correct": 104072,
+  "times_official_tok_s": [
+   3.14,
+   3.06,
+   3.22
+  ],
+  "points_against_both_official_runs": [
+   4.5,
+   -5.0,
+   14.0
+  ]
+ },
+ "new": {
+  "correct": 55,
+  "wilson": [
+   45,
+   64
+  ],
+  "tok_s_79": 195.6,
+  "tok_s_79_without_filled": 179.5,
+  "tok_s_100": 194.2,
+  "hours": 10.68,
+  "minutes_per_correct": 11.66,
+  "filled_window": 9,
+  "output_tokens_per_correct": 135781,
+  "times_official_tok_s": [
+   3.93,
+   3.81,
+   4.06
+  ],
+  "points_against_both_official_runs": [
+   -1.5,
+   -9.2,
+   6.2
+  ]
+ },
+ "new_s2": {
+  "correct": 55,
+  "wilson": [
+   45,
+   64
+  ],
+  "tok_s_79": 200.9,
+  "tok_s_79_without_filled": 186.1,
+  "tok_s_100": 199.5,
+  "hours": 10.92,
+  "minutes_per_correct": 11.91,
+  "filled_window": 6,
+  "output_tokens_per_correct": 142461,
+  "times_official_tok_s": [
+   3.96,
+   3.8,
+   4.13
+  ],
+  "points_against_both_official_runs": [
+   -1.5,
+   -9.9,
+   6.9
+  ]
+ },
+ "b2 and b2opt together": {
+  "correct_of_200": 115,
+  "points_against_both_official_runs": [
+   1.0,
+   -7.2,
+   9.2
+  ]
+ },
+ "official twice": {
+  "correct_of_200": 113,
+  "problems_that_differ": 27,
+  "problems_all_official_runs_solved": 43
+ },
+ "replies that filled the window": {
+  "new": {
+   "replies": 9,
+   "of": 100,
+   "with_an_answer": 0,
+   "tok_s": 245,
+   "tok_s_of_the_others": 177,
+   "share_of_tokens": 0.316,
+   "hours": 2.67,
+   "of_hours": 10.68,
+   "right_on_these_problems_in_five_other_runs": [
+    4,
+    45
+   ]
+  },
+  "new_s2": {
+   "replies": 6,
+   "of": 100,
+   "with_an_answer": 0,
+   "tok_s": 281,
+   "tok_s_of_the_others": 186,
+   "share_of_tokens": 0.201,
+   "hours": 1.55,
+   "of_hours": 10.92,
+   "right_on_these_problems_in_five_other_runs": [
+    12,
+    30
+   ]
+  },
+  "new, both runs": {
+   "replies": 15,
+   "of": 200,
+   "with_an_answer": 0,
+   "tok_s": 258,
+   "tok_s_of_the_others": 182,
+   "share_of_tokens": 0.257,
+   "hours": 4.22,
+   "of_hours": 21.6,
+   "right_on_these_problems_in_five_other_runs": [
+    16,
+    75
+   ]
+  },
+  "one_sided_p": {
+   "second run against b2 and b2opt (the locked test)": 0.0424,
+   "second run against the official setup twice": 0.3102,
+   "both runs against b2 and b2opt": 0.0038,
+   "both runs against the official setup twice": 0.105
+  }
+ },
+ "new, both runs": {
+  "correct_of_200": 110,
+  "points_against_both_official_runs": [
+   -1.5,
+   -8.0,
+   5.0
+  ],
+  "minutes_per_correct": 11.78,
+  "output_tokens_per_correct": 139121,
+  "tok_s_ratio": {
+   "b0": [
+    3.945,
+    3.827,
+    4.066
+   ],
+   "b2": [
+    1.478,
+    1.422,
+    1.536
+   ],
+   "b2opt": [
+    1.258,
+    1.214,
+    1.302
+   ],
+   "b3": [
+    1.029,
+    0.981,
+    1.079
+   ]
+  }
+ },
+ "minutes_per_correct_with_both_runs_answers": {
+  "b0": 37.8,
+  "b2": 14.4,
+  "b2opt": 12.3
+ },
+ "new / Hibana, tok_s": [
+  1.025,
+  0.98,
+  1.072
+ ]
+}

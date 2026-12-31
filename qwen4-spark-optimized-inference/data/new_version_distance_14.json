@@ -1,0 +1,604 @@
+{
+ "fp8 -> opt1": {
+  "VRB-P003": {
+   "kl_sum": 4406.755302851352,
+   "tv_sampled_sum": 7139.709690392017,
+   "same_best": 102101.0,
+   "positions": 109939.0
+  },
+  "VRB-P006": {
+   "kl_sum": 3159.050201883304,
+   "tv_sampled_sum": 5658.303069114685,
+   "same_best": 114999.0,
+   "positions": 121323.0
+  },
+  "VRB-P008": {
+   "kl_sum": 781.8513135186349,
+   "tv_sampled_sum": 1491.8339275121689,
+   "same_best": 28611.0,
+   "positions": 30315.0
+  },
+  "VRB-P014": {
+   "kl_sum": 857.8623173659822,
+   "tv_sampled_sum": 1573.0348823070526,
+   "same_best": 27099.0,
+   "positions": 28829.0
+  },
+  "VRB-P015": {
+   "kl_sum": 228.4063794466296,
+   "tv_sampled_sum": 415.0571185350418,
+   "same_best": 7545.0,
+   "positions": 7962.0
+  },
+  "VRB-P019": {
+   "kl_sum": 2726.435570593541,
+   "tv_sampled_sum": 4989.791738390923,
+   "same_best": 107043.0,
+   "positions": 112365.0
+  },
+  "VRB-P023": {
+   "kl_sum": 264.80673369083365,
+   "tv_sampled_sum": 512.5455466508865,
+   "same_best": 11040.0,
+   "positions": 11565.0
+  },
+  "VRB-P024": {
+   "kl_sum": 1474.650499226796,
+   "tv_sampled_sum": 2451.4158690571785,
+   "same_best": 85791.0,
+   "positions": 88329.0
+  },
+  "VRB-P028": {
+   "kl_sum": 2094.3355611364473,
+   "tv_sampled_sum": 3783.891869723797,
+   "same_best": 82227.0,
+   "positions": 86372.0
+  },
+  "VRB-P030": {
+   "kl_sum": 673.7488752576288,
+   "tv_sampled_sum": 1217.0995441675186,
+   "same_best": 23196.0,
+   "positions": 24506.0
+  },
+  "VRB-P031": {
+   "kl_sum": 1892.6998867250109,
+   "tv_sampled_sum": 3327.0626004338264,
+   "same_best": 72933.0,
+   "positions": 76630.0
+  },
+  "VRB-P038": {
+   "kl_sum": 3178.6030694696824,
+   "tv_sampled_sum": 5250.313720524311,
+   "same_best": 201134.0,
+   "positions": 206682.0
+  },
+  "VRB-P039": {
+   "kl_sum": 2155.698365355958,
+   "tv_sampled_sum": 3845.602320790291,
+   "same_best": 83378.0,
+   "positions": 87491.0
+  },
+  "VRB-P040": {
+   "kl_sum": 3454.7868956875213,
+   "tv_sampled_sum": 6189.129080832005,
+   "same_best": 102676.0,
+   "positions": 109600.0
+  }
+ },
+ "fp8 -> opt2": {
+  "VRB-P003": {
+   "kl_sum": 4411.066148589239,
+   "tv_sampled_sum": 7143.581169307232,
+   "same_best": 102097.0,
+   "positions": 109939.0
+  },
+  "VRB-P006": {
+   "kl_sum": 3183.953240449185,
+   "tv_sampled_sum": 5672.324710488319,
+   "same_best": 115015.0,
+   "positions": 121323.0
+  },
+  "VRB-P008": {
+   "kl_sum": 782.40187382928,
+   "tv_sampled_sum": 1491.3617858290672,
+   "same_best": 28549.0,
+   "positions": 30315.0
+  },
+  "VRB-P014": {
+   "kl_sum": 858.5690208341368,
+   "tv_sampled_sum": 1571.7128379940987,
+   "same_best": 27103.0,
+   "positions": 28829.0
+  },
+  "VRB-P015": {
+   "kl_sum": 228.4063794466296,
+   "tv_sampled_sum": 415.0571185350418,
+   "same_best": 7545.0,
+   "positions": 7962.0
+  },
+  "VRB-P019": {
+   "kl_sum": 2724.0003746515517,
+   "tv_sampled_sum": 4984.355157315731,
+   "same_best": 107004.0,
+   "positions": 112365.0
+  },
+  "VRB-P023": {
+   "kl_sum": 264.80673369083365,
+   "tv_sampled_sum": 512.5455466508865,
+   "same_best": 11040.0,
+   "positions": 11565.0
+  },
+  "VRB-P024": {
+   "kl_sum": 1480.341955544373,
+   "tv_sampled_sum": 2453.444703400135,
+   "same_best": 85839.0,
+   "positions": 88329.0
+  },
+  "VRB-P028": {
+   "kl_sum": 2109.5005741225254,
+   "tv_sampled_sum": 3787.8992422819138,
+   "same_best": 82200.0,
+   "positions": 86372.0
+  },
+  "VRB-P030": {
+   "kl_sum": 676.9346320100434,
+   "tv_sampled_sum": 1218.0306605696678,
+   "same_best": 23178.0,
+   "positions": 24506.0
+  },
+  "VRB-P031": {
+   "kl_sum": 1895.259180209611,
+   "tv_sampled_sum": 3324.0406507849693,
+   "same_best": 72952.0,
+   "positions": 76630.0
+  },
+  "VRB-P038": {
+   "kl_sum": 3181.2784439618063,
+   "tv_sampled_sum": 5255.171011924744,
+   "same_best": 201106.0,
+   "positions": 206682.0
+  },
+  "VRB-P039": {
+   "kl_sum": 2139.8853389255996,
+   "tv_sampled_sum": 3831.1026762127876,
+   "same_best": 83354.0,
+   "positions": 87491.0
+  },
+  "VRB-P040": {
+   "kl_sum": 3450.272817648676,
+   "tv_sampled_sum": 6182.93751257658,
+   "same_best": 102670.0,
+   "positions": 109600.0
+  }
+ },
+ "fp8 -> new1": {
+  "VRB-P003": {
+   "kl_sum": 4338.722997382964,
+   "tv_sampled_sum": 7179.178062736988,
+   "same_best": 101928.0,
+   "positions": 109939.0
+  },
+  "VRB-P006": {
+   "kl_sum": 3079.077759864029,
+   "tv_sampled_sum": 5619.7912455797195,
+   "same_best": 115067.0,
+   "positions": 121323.0
+  },
+  "VRB-P008": {
+   "kl_sum": 767.1163468054447,
+   "tv_sampled_sum": 1481.0125462412834,
+   "same_best": 28648.0,
+   "positions": 30315.0
+  },
+  "VRB-P014": {
+   "kl_sum": 844.1085180009889,
+   "tv_sampled_sum": 1571.7835401296616,
+   "same_best": 27099.0,
+   "positions": 28829.0
+  },
+  "VRB-P015": {
+   "kl_sum": 217.92383725430506,
+   "tv_sampled_sum": 408.35689371824265,
+   "same_best": 7501.0,
+   "positions": 7962.0
+  },
+  "VRB-P019": {
+   "kl_sum": 2698.770547107581,
+   "tv_sampled_sum": 5015.6126264333725,
+   "same_best": 106885.0,
+   "positions": 112365.0
+  },
+  "VRB-P023": {
+   "kl_sum": 261.55591871057777,
+   "tv_sampled_sum": 508.07258147001266,
+   "same_best": 11021.0,
+   "positions": 11565.0
+  },
+  "VRB-P024": {
+   "kl_sum": 1423.2403432280257,
+   "tv_sampled_sum": 2421.767859697342,
+   "same_best": 85784.0,
+   "positions": 88329.0
+  },
+  "VRB-P028": {
+   "kl_sum": 2093.565079496972,
+   "tv_sampled_sum": 3784.3392733335495,
+   "same_best": 82176.0,
+   "positions": 86372.0
+  },
+  "VRB-P030": {
+   "kl_sum": 654.3655275694558,
+   "tv_sampled_sum": 1197.4631933569908,
+   "same_best": 23202.0,
+   "positions": 24506.0
+  },
+  "VRB-P031": {
+   "kl_sum": 1869.8035110141575,
+   "tv_sampled_sum": 3345.289396762848,
+   "same_best": 72913.0,
+   "positions": 76630.0
+  },
+  "VRB-P038": {
+   "kl_sum": 2969.6237931152255,
+   "tv_sampled_sum": 5169.182234048843,
+   "same_best": 201135.0,
+   "positions": 206682.0
+  },
+  "VRB-P039": {
+   "kl_sum": 2168.9531709976727,
+   "tv_sampled_sum": 3882.256471157074,
+   "same_best": 83244.0,
+   "positions": 87491.0
+  },
+  "VRB-P040": {
+   "kl_sum": 3369.312856448434,
+   "tv_sampled_sum": 6175.226845979691,
+   "same_best": 102757.0,
+   "positions": 109600.0
+  }
+ },
+ "fp8 -> new2": {
+  "VRB-P003": {
+   "kl_sum": 4347.911758183453,
+   "tv_sampled_sum": 7192.636925756931,
+   "same_best": 101971.0,
+   "positions": 109939.0
+  },
+  "VRB-P006": {
+   "kl_sum": 3102.453891542559,
+   "tv_sampled_sum": 5667.712326526642,
+   "same_best": 115054.0,
+   "positions": 121323.0
+  },
+  "VRB-P008": {
+   "kl_sum": 767.1163468054447,
+   "tv_sampled_sum": 1481.0125462412834,
+   "same_best": 28648.0,
+   "positions": 30315.0
+  },
+  "VRB-P014": {
+   "kl_sum": 840.2205692717256,
+   "tv_sampled_sum": 1572.3880420327187,
+   "same_best": 27093.0,
+   "positions": 28829.0
+  },
+  "VRB-P015": {
+   "kl_sum": 227.09173589892467,
+   "tv_sampled_sum": 412.5810984969139,
+   "same_best": 7518.0,
+   "positions": 7962.0
+  },
+  "VRB-P019": {
+   "kl_sum": 2695.42491396429,
+   "tv_sampled_sum": 5013.802514255047,
+   "same_best": 106913.0,
+   "positions": 112365.0
+  },
+  "VRB-P023": {
+   "kl_sum": 260.8760769969463,
+   "tv_sampled_sum": 506.1531346440315,
+   "same_best": 11019.0,
+   "positions": 11565.0
+  },
+  "VRB-P024": {
+   "kl_sum": 1415.7121866810267,
+   "tv_sampled_sum": 2422.259436607361,
+   "same_best": 85790.0,
+   "positions": 88329.0
+  },
+  "VRB-P028": {
+   "kl_sum": 2076.0663920266484,
+   "tv_sampled_sum": 3780.2469336390495,
+   "same_best": 82194.0,
+   "positions": 86372.0
+  },
+  "VRB-P030": {
+   "kl_sum": 652.7549045796725,
+   "tv_sampled_sum": 1200.507574915886,
+   "same_best": 23184.0,
+   "positions": 24506.0
+  },
+  "VRB-P031": {
+   "kl_sum": 1870.3815128444267,
+   "tv_sampled_sum": 3338.172617852688,
+   "same_best": 73003.0,
+   "positions": 76630.0
+  },
+  "VRB-P038": {
+   "kl_sum": 2980.0245390170767,
+   "tv_sampled_sum": 5182.6945650577545,
+   "same_best": 201171.0,
+   "positions": 206682.0
+  },
+  "VRB-P039": {
+   "kl_sum": 2172.4065431073122,
+   "tv_sampled_sum": 3884.366294980049,
+   "same_best": 83319.0,
+   "positions": 87491.0
+  },
+  "VRB-P040": {
+   "kl_sum": 3368.3485781020427,
+   "tv_sampled_sum": 6175.352011859417,
+   "same_best": 102810.0,
+   "positions": 109600.0
+  }
+ },
+ "opt1 -> opt2": {
+  "VRB-P003": {
+   "kl_sum": 1715.4145857707927,
+   "tv_sampled_sum": 4437.56384319067,
+   "same_best": 105107.0,
+   "positions": 109939.0
+  },
+  "VRB-P006": {
+   "kl_sum": 1314.461126969582,
+   "tv_sampled_sum": 3606.168469429016,
+   "same_best": 117254.0,
+   "positions": 121323.0
+  },
+  "VRB-P008": {
+   "kl_sum": 141.64625723934427,
+   "tv_sampled_sum": 582.7572301626205,
+   "same_best": 29634.0,
+   "positions": 30315.0
+  },
+  "VRB-P014": {
+   "kl_sum": 11.300444349232922,
+   "tv_sampled_sum": 161.5271439552307,
+   "same_best": 28632.0,
+   "positions": 28829.0
+  },
+  "VRB-P015": {
+   "kl_sum": 0.0,
+   "tv_sampled_sum": 2.5987625122070312e-05,
+   "same_best": 7962.0,
+   "positions": 7962.0
+  },
+  "VRB-P019": {
+   "kl_sum": 692.5783352550994,
+   "tv_sampled_sum": 2073.3116060495377,
+   "same_best": 110060.0,
+   "positions": 112365.0
+  },
+  "VRB-P023": {
+   "kl_sum": 0.0,
+   "tv_sampled_sum": 3.260374069213867e-05,
+   "same_best": 11565.0,
+   "positions": 11565.0
+  },
+  "VRB-P024": {
+   "kl_sum": 375.0379531068885,
+   "tv_sampled_sum": 1045.9635092616081,
+   "same_best": 87213.0,
+   "positions": 88329.0
+  },
+  "VRB-P028": {
+   "kl_sum": 378.45979107154784,
+   "tv_sampled_sum": 1262.511672437191,
+   "same_best": 84986.0,
+   "positions": 86372.0
+  },
+  "VRB-P030": {
+   "kl_sum": 128.79610659342742,
+   "tv_sampled_sum": 518.9969162940979,
+   "same_best": 23943.0,
+   "positions": 24506.0
+  },
+  "VRB-P031": {
+   "kl_sum": 501.0827834666007,
+   "tv_sampled_sum": 1626.7748158574104,
+   "same_best": 74800.0,
+   "positions": 76630.0
+  },
+  "VRB-P038": {
+   "kl_sum": 1121.3276405841762,
+   "tv_sampled_sum": 2915.140357375145,
+   "same_best": 203661.0,
+   "positions": 206682.0
+  },
+  "VRB-P039": {
+   "kl_sum": 605.2021900675911,
+   "tv_sampled_sum": 1991.1756514906883,
+   "same_best": 85299.0,
+   "positions": 87491.0
+  },
+  "VRB-P040": {
+   "kl_sum": 1070.4037439303286,
+   "tv_sampled_sum": 3209.5832662582397,
+   "same_best": 106059.0,
+   "positions": 109600.0
+  }
+ },
+ "opt1 -> new1": {
+  "VRB-P003": {
+   "kl_sum": 5860.84214716415,
+   "tv_sampled_sum": 8373.395666182041,
+   "same_best": 100783.0,
+   "positions": 109939.0
+  },
+  "VRB-P006": {
+   "kl_sum": 4159.116142609828,
+   "tv_sampled_sum": 6552.943669497967,
+   "same_best": 114046.0,
+   "positions": 121323.0
+  },
+  "VRB-P008": {
+   "kl_sum": 1009.7432118985907,
+   "tv_sampled_sum": 1698.7741028666496,
+   "same_best": 28378.0,
+   "positions": 30315.0
+  },
+  "VRB-P014": {
+   "kl_sum": 1129.4857822296933,
+   "tv_sampled_sum": 1813.0534959435463,
+   "same_best": 26864.0,
+   "positions": 28829.0
+  },
+  "VRB-P015": {
+   "kl_sum": 296.38637787283164,
+   "tv_sampled_sum": 474.75697416067123,
+   "same_best": 7464.0,
+   "positions": 7962.0
+  },
+  "VRB-P019": {
+   "kl_sum": 3559.8302251003397,
+   "tv_sampled_sum": 5779.638933598995,
+   "same_best": 106028.0,
+   "positions": 112365.0
+  },
+  "VRB-P023": {
+   "kl_sum": 343.40812892612223,
+   "tv_sampled_sum": 588.491478562355,
+   "same_best": 10939.0,
+   "positions": 11565.0
+  },
+  "VRB-P024": {
+   "kl_sum": 1895.9071575408616,
+   "tv_sampled_sum": 2806.912108540535,
+   "same_best": 85400.0,
+   "positions": 88329.0
+  },
+  "VRB-P028": {
+   "kl_sum": 2793.809806492638,
+   "tv_sampled_sum": 4385.127310693264,
+   "same_best": 81564.0,
+   "positions": 86372.0
+  },
+  "VRB-P030": {
+   "kl_sum": 901.1390398311261,
+   "tv_sampled_sum": 1407.5643970370293,
+   "same_best": 22978.0,
+   "positions": 24506.0
+  },
+  "VRB-P031": {
+   "kl_sum": 2462.0971876390513,
+   "tv_sampled_sum": 3855.9337608218193,
+   "same_best": 72423.0,
+   "positions": 76630.0
+  },
+  "VRB-P038": {
+   "kl_sum": 3937.4664989848184,
+   "tv_sampled_sum": 5990.703422427177,
+   "same_best": 200498.0,
+   "positions": 206682.0
+  },
+  "VRB-P039": {
+   "kl_sum": 2868.339442714721,
+   "tv_sampled_sum": 4477.149707973003,
+   "same_best": 82628.0,
+   "positions": 87491.0
+  },
+  "VRB-P040": {
+   "kl_sum": 4514.144784508296,
+   "tv_sampled_sum": 7165.182510972023,
+   "same_best": 101668.0,
+   "positions": 109600.0
+  }
+ },
+ "new1 -> new2": {
+  "VRB-P003": {
+   "kl_sum": 1187.730123114411,
+   "tv_sampled_sum": 3553.878420650959,
+   "same_best": 106060.0,
+   "positions": 109939.0
+  },
+  "VRB-P006": {
+   "kl_sum": 827.5237783156138,
+   "tv_sampled_sum": 2454.166430950165,
+   "same_best": 118599.0,
+   "positions": 121323.0
+  },
+  "VRB-P008": {
+   "kl_sum": 0.0,
+   "tv_sampled_sum": 8.755922317504883e-05,
+   "same_best": 30315.0,
+   "positions": 30315.0
+  },
+  "VRB-P014": {
+   "kl_sum": 28.98729814283779,
+   "tv_sampled_sum": 194.64503967761993,
+   "same_best": 28630.0,
+   "positions": 28829.0
+  },
+  "VRB-P015": {
+   "kl_sum": 43.99949492574565,
+   "tv_sampled_sum": 129.2136793732643,
+   "same_best": 7844.0,
+   "positions": 7962.0
+  },
+  "VRB-P019": {
+   "kl_sum": 764.8836347366432,
+   "tv_sampled_sum": 2422.8072073459625,
+   "same_best": 109755.0,
+   "positions": 112365.0
+  },
+  "VRB-P023": {
+   "kl_sum": 11.732845943678408,
+   "tv_sampled_sum": 79.21702873706818,
+   "same_best": 11468.0,
+   "positions": 11565.0
+  },
+  "VRB-P024": {
+   "kl_sum": 538.7927890427135,
+   "tv_sampled_sum": 1335.676658153534,
+   "same_best": 86946.0,
+   "positions": 88329.0
+  },
+  "VRB-P028": {
+   "kl_sum": 384.80182311752225,
+   "tv_sampled_sum": 1240.9687169194221,
+   "same_best": 85050.0,
+   "positions": 86372.0
+  },
+  "VRB-P030": {
+   "kl_sum": 43.962567520147395,
+   "tv_sampled_sum": 262.7732190489769,
+   "same_best": 24227.0,
+   "positions": 24506.0
+  },
+  "VRB-P031": {
+   "kl_sum": 560.3151825133853,
+   "tv_sampled_sum": 1617.5937504172325,
+   "same_best": 74908.0,
+   "positions": 76630.0
+  },
+  "VRB-P038": {
+   "kl_sum": 1244.0933777548955,
+   "tv_sampled_sum": 3109.7333093881607,
+   "same_best": 203392.0,
+   "positions": 206682.0
+  },
+  "VRB-P039": {
+   "kl_sum": 588.8110139959946,
+   "tv_sampled_sum": 1849.5851704478264,
+   "same_best": 85481.0,
+   "positions": 87491.0
+  },
+  "VRB-P040": {
+   "kl_sum": 1125.5825362749254,
+   "tv_sampled_sum": 3340.793716907501,
+   "same_best": 105983.0,
+   "positions": 109600.0
+  }
+ }
+}

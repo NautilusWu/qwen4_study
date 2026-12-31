@@ -1,0 +1,1193 @@
+diff --git a/NOTICE b/NOTICE
+index a43ae43..fd56028 100644
+--- a/NOTICE
++++ b/NOTICE
+@@ -36,3 +36,11 @@ files/data/hot49152_mix.pt (a list of token ids) was built from token frequencie
+ traces, open-source Python libraries and Rust sources. It contains no text.
+ 
+ This project is not affiliated with Qwen, RadixArk, myllmbox, the vLLM project or sparkDash.
++
++B2-opt is a modified version of the recipe above. New files: files/modules/vllm/b2opt*.py,
++files/kernels/ts-head/two_stage.cu, three entries in files/edits. Changed files say so in their first lines;
++CHANGES.md lists every change.
++
++The trained drafter (../drafter) is a modified version of RadixArk/Qwen4-35B-A3B-Dflash2: same architecture, weights trained further on
++text written by Qwen4-35B-A3B. RadixArk's repository states Apache 2.0 at revision 162f0a55, where model.safetensors is the same file
++(sha256 50dd263e...) as at the pinned revision.
+diff --git a/drafter.sha256 b/drafter.sha256
+new file mode 100644
+index 0000000..827b9ef
+--- /dev/null
++++ b/drafter.sha256
+@@ -0,0 +1,2 @@
++62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f  drafter/config.json
++6b3c8798cad72f1a8221a54057aa36436d8a3cb155cb66e31eb6ef3c68d3c17b  drafter/model.safetensors
+diff --git a/files/edits/vllm/compilation/breakable_cudagraph.py.diff b/files/edits/vllm/compilation/breakable_cudagraph.py.diff
+new file mode 100644
+index 0000000..c3c6db5
+--- /dev/null
++++ b/files/edits/vllm/compilation/breakable_cudagraph.py.diff
+@@ -0,0 +1,8 @@
++--- a/vllm/compilation/breakable_cudagraph.py
+++++ b/vllm/compilation/breakable_cudagraph.py
++@@ -0,0 +1 @@
+++# Modified by B2-opt (see CHANGES.md): a graph segment ends with its read-ahead joined.
++@@ -36,0 +38 @@
+++from vllm import b2opt_warm as _b2opt_warm  # B2-opt: read-ahead
++@@ -197,0 +200 @@
+++        _b2opt_warm.join(0)
+diff --git a/files/edits/vllm/models/qwen4_exp/nvidia/qsa.py.diff b/files/edits/vllm/models/qwen4_exp/nvidia/qsa.py.diff
+new file mode 100644
+index 0000000..9e96763
+--- /dev/null
++++ b/files/edits/vllm/models/qwen4_exp/nvidia/qsa.py.diff
+@@ -0,0 +1,9 @@
++--- a/vllm/models/qwen4_exp/nvidia/qsa.py
+++++ b/vllm/models/qwen4_exp/nvidia/qsa.py
++@@ -0,0 +1 @@
+++# Modified by B2-opt (see CHANGES.md): read-ahead during the attention kernels.
++@@ -20,0 +22 @@
+++from vllm import b2opt_warm as _b2opt_warm  # B2-opt: read-ahead
++@@ -1006,0 +1009,2 @@
+++        if _b2opt_warm.ON and projected_qk.shape[0] <= _b2opt_warm.MAX_ROWS:
+++            _b2opt_warm.launch(self.qkv_proj.weight)
+diff --git a/files/edits/vllm/v1/worker/gpu/model_runner.py.diff b/files/edits/vllm/v1/worker/gpu/model_runner.py.diff
+index b610288..b3846e8 100644
+--- a/files/edits/vllm/v1/worker/gpu/model_runner.py.diff
++++ b/files/edits/vllm/v1/worker/gpu/model_runner.py.diff
+@@ -1,47 +1,61 @@
+ --- a/vllm/v1/worker/gpu/model_runner.py
+ +++ b/vllm/v1/worker/gpu/model_runner.py
+-@@ -0,0 +1 @@
++@@ -0,0 +1,2 @@
+++# Modified by B2-opt (see CHANGES.md): two-stage output head and read-ahead attached here.
+ +# Modified by github.com/Alssndr0/qwen4-35b-a3b-spark-vllm from vllm/v1/worker/gpu/model_runner.py in the myllmbox/qwen4-35b-a3b-vllm:v1 image (vLLM f247de72b); changes listed in PATCHES.md.
+-@@ -1,0 +3 @@
++@@ -1,0 +4 @@
+ +# Modified by the qwen4-35b-spark campaign (VP2): hook for campaign_vp_w8.convert_target after the drafter loads.
+-@@ -19,0 +22 @@
++@@ -19,0 +23 @@
+ +import os
+-@@ -32,0 +36,5 @@
++@@ -32,0 +37,5 @@
+ +
+ +_PF = None  # pf-v1 (campaign 2): exact prefill items
+ +if os.environ.get("VP_PF"):
+ +    import vllm.campaign_pf as _PF
+ +from vllm.vp_drafts import DraftPolicy as _DraftPolicy  # copy drafts, confidence cutoff
+-@@ -317 +325 @@
++@@ -317 +326 @@
+ -        )
+ +        ) or _DraftPolicy.wanted()  # copy drafts scan the token history every step
+-@@ -341,0 +350,6 @@
+-+            )
+-+
++@@ -343,0 +353,6 @@
+ +        self.draft_policy: _DraftPolicy | None = None
+ +        if self.speculator is not None and _DraftPolicy.wanted():
+ +            self.draft_policy = _DraftPolicy(
+ +                self.max_num_reqs, self.max_model_len, self.num_speculative_steps, self.max_num_tokens, self.device
+-@@ -471,0 +486,4 @@
+++            )
+++
++@@ -376,0 +392 @@
+++        self.b2opt_head = None  # B2-opt: vllm.b2opt.SampleHead
++@@ -471,0 +488,6 @@
+ +            # campaign VP2 (qwen4-35b-spark): INT8 W8A16 target dense layers / LM head, after the drafter's head copy
+ +            if any(__import__("os").environ.get(k, "0") not in ("", "0") for k in ("VP_W8_DENSE", "VP_W8_LMHEAD", "VP_W8_HC", "VP_W8_DRAFT")):
+ +                from vllm.campaign_vp_w8 import convert_target
+ +                convert_target(self.model, drafter=getattr(self.speculator, "model", None))
+-@@ -1641,0 +1660,5 @@
+++                from vllm import b2opt  # B2-opt
+++                self.b2opt_head = b2opt.attach(self)
++@@ -1378,0 +1401,2 @@
+++                if self.b2opt_head is not None:
+++                    self.b2opt_head.add_request(req_index, new_req_data.sampling_params)
++@@ -1641,0 +1666,5 @@
+ +        if self.draft_policy is not None and draft_tokens:
+ +            self.draft_policy.mask_rows(
+ +                self.input_buffers.input_ids[:num_tokens],
+ +                None if batch_req_state.has_prefill else is_padding[:num_tokens],
+ +            )
+-@@ -2239,0 +2263,5 @@
++@@ -1780 +1809,4 @@
++-            logits = self.model_state.compute_sample_logits(sample_hidden_states)
+++            if self.b2opt_head is not None:  # B2-opt: decides between the two-stage head and the line below
+++                logits = self.b2opt_head(self, sample_hidden_states, input_batch, grammar_output)
+++            else:
+++                logits = self.model_state.compute_sample_logits(sample_hidden_states)
++@@ -2239,0 +2272,5 @@
+ +                    if _PF is not None:  # pf-v1 PF1: the logits rows, unless a request scores its prompt
+ +                        plw = self.prompt_logprobs_worker
+ +                        if plw is None or (not plw.token_id_scores and not np.any(
+ +                                plw.uses_prompt_logprobs[input_batch.idx_mapping_np])):
+ +                            _PF.set_crop_rows(input_batch.logits_indices)
+-@@ -2242,0 +2271,2 @@
++@@ -2242,0 +2280,2 @@
+ +        if self.draft_policy is not None:
+ +            self.draft_policy.restore_rows(self.input_buffers.input_ids)  # the sampler reads the drafts from here
+-@@ -2478,0 +2509,2 @@
++@@ -2478,0 +2518,2 @@
+ +            if self.draft_policy is not None and num_spec_tokens > 0:
+ +                self.draft_policy.apply(input_batch, num_sampled, self.req_states, draft_tokens, self.speculator)
+diff --git a/files/kernels/ts-head/two_stage.cu b/files/kernels/ts-head/two_stage.cu
+new file mode 100644
+index 0000000..fba3d77
+--- /dev/null
++++ b/files/kernels/ts-head/two_stage.cu
+@@ -0,0 +1,287 @@
++// B2-opt: two-stage output head for Qwen4-35B-A3B (248,320 x 2,048) on GB10, up to 8 rows (one stream's verify step).
++//
++//   rotate   h = Hadamard(x * sign), INT8 per row, as tensor-core fragments; |x| and the scale back to logit units;
++//            a row whose input token is -1 (a draft withdrawn before the forward) is never sampled from: it gets no list
++//   scan     estimate of every token's logit from 2-bit rotated weights (127 MB instead of 509 MB)
++//   cut      per row, an estimate cut that keeps about 16 * want tokens (from a 1-in-16 sample)
++//   pick     fill the output with -inf, list the tokens above any row's cut                          -> ids[0, n1)
++//   [b2opt_head._rescore_kernel: B2's own INT8 dot product for the listed tokens]
++//   kth      per row, the 20th best exact logit so far, one BF16 step lower = the row's floor
++//   pick2    list every other token whose estimate + T * (its error's standard deviation) reaches a floor -> ids[n1, n2)
++//   [b2opt_head._rescore_kernel again]
++//
++// After this, a token of the exact top 20 (ties included) can be missing only if its estimate is more than T standard deviations
++// too low. The estimate is unbiased over random rotations and its error's deviation is |residual of the 2-bit row| * |x| / sqrt(K)
++// (RaBitQ, arXiv 2405.12497, theorem 3.2, proven there for uniformly random rotations; a sign flip + Hadamard is the fast
++// stand-in, so T is a calibrated margin, not a proof).
++// Fragment layouts: PTX ISA, mma.m16n8k32 with .s8 / .u8 operands. Integer arithmetic in the scan, so it is exact.
++#include <cuda_bf16.h>
++#include <cuda_runtime.h>
++#include <cstdint>
++
++static constexpr int K = 2048, KB = 64, QMAX = 8;
++
++struct Scratch {                      // device memory the caller owns
++  uint2 af[KB * 32];                  // queries as A fragments (rows 0-7 of the 16-row MMA; rows 8-15 are zero)
++  int range[4];                       // 0, n1, n2: the rescore kernel does ids[0, n2) before kth, ids[n1, n2) after pick2
++  float qoff[QMAX], cut[QMAX];
++  float unit[QMAX];                   // scan score -> logit
++  float dev[QMAX];                    // |x| / sqrt(K), times 1 + 3 x the relative rounding error of the INT8 query
++  float floor_[QMAX];                 // one BF16 step below the 20th best exact logit of the first pass
++  int use[QMAX];                      // 0: nothing reads this row's logits
++};
++
++__global__ void rotate(const __nv_bfloat16* x, long sx, int M, const int8_t* sign, const int* token, long st, Scratch* sc) {
++  __shared__ float h[K];
++  __shared__ float red[8][2];
++  const int q = blockIdx.x, tid = threadIdx.x;       // 256 threads
++  if (q == 0 && tid < 4) sc->range[tid] = 0;
++  if (q >= M) {
++    for (int i = tid; i < KB * 4; i += 256) sc->af[(i / 4) * 32 + 4 * q + i % 4] = make_uint2(0, 0);
++    if (tid == 0) { sc->qoff[q] = 0.f; sc->use[q] = 0; }
++    return;
++  }
++  if (tid == 0) sc->use[q] = !token || token[q * st] >= 0;
++  float n2 = 0.f, m = 0.f;
++  for (int k = tid; k < K; k += 256) { const float v = __bfloat162float(x[q * sx + k]); n2 += v * v; h[k] = v * sign[k]; }
++  __syncthreads();
++  for (int s = 1; s < K; s <<= 1) {                  // Sylvester order, unnormalized
++    for (int i = tid; i < K / 2; i += 256) {
++      const int a = ((i / s) * 2 * s) + i % s, b = a + s;
++      const float u = h[a], v = h[b];
++      h[a] = u + v; h[b] = u - v;
++    }
++    __syncthreads();
++  }
++  for (int k = tid; k < K; k += 256) m = fmaxf(m, fabsf(h[k]));
++  for (int o = 16; o; o >>= 1) { m = fmaxf(m, __shfl_xor_sync(~0u, m, o)); n2 += __shfl_xor_sync(~0u, n2, o); }
++  if (tid % 32 == 0) { red[tid / 32][0] = m; red[tid / 32][1] = n2; }
++  __syncthreads();
++  m = n2 = 0.f;
++  for (int i = 0; i < 8; i++) { m = fmaxf(m, red[i][0]); n2 += red[i][1]; }
++  const float inv = 127.f / fmaxf(m, 1e-30f);
++  int sum = 0;
++  auto r8 = [&](int k) { const int v = (int)rintf(h[k] * inv); sum += v; return (uint32_t)(v & 255); };
++  for (int i = tid; i < KB * 4; i += 256) {          // 256 fragments (kb, t) of this query, one per thread
++    const int kb = i / 4, t = i % 4, k0 = 32 * kb + 4 * t;
++    uint32_t w0 = 0, w1 = 0;
++    for (int b = 0; b < 4; b++) { w0 |= r8(k0 + b) << (8 * b); w1 |= r8(k0 + 16 + b) << (8 * b); }
++    sc->af[kb * 32 + 4 * q + t] = make_uint2(w0, w1);
++  }
++  for (int o = 16; o; o >>= 1) sum += __shfl_xor_sync(~0u, sum, o);
++  __syncthreads();
++  int* si = reinterpret_cast<int*>(red);
++  if (tid % 32 == 0) si[tid / 32] = sum;
++  __syncthreads();
++  if (tid == 0) {
++    int t = 0;
++    for (int i = 0; i < 8; i++) t += si[i];
++    const float rk = sqrtf((float)K), xn = sqrtf(n2);
++    sc->qoff[q] = 1.5f * t;
++    sc->unit[q] = 1.f / (inv * rk);
++    sc->dev[q] = xn / rk * (1.f + 3.f * 0.288675f / fmaxf(inv * xn, 1e-30f));      // |h| per element has rms |x|
++  }
++}
++
++__device__ __forceinline__ void mma(int& c0, int& c1, int& c2, int& c3, uint2 a, uint32_t b0, uint32_t b1) {
++  asm volatile("mma.sync.aligned.m16n8k32.row.col.s32.s8.u8.s32 {%0,%1,%2,%3},{%4,%5,%6,%7},{%8,%9},{%0,%1,%2,%3};"
++               : "+r"(c0), "+r"(c1), "+r"(c2), "+r"(c3) : "r"(a.x), "r"(0), "r"(a.y), "r"(0), "r"(b0), "r"(b1));
++}
++
++// weights: [token / 8][gp][token % 8][t] uint4, words (G0 r0, G0 r1, G1 r0, G1 r1); bit pair j of byte b is code(k),
++// k = 256 gp + 128 G + 32 j + 16 r + 4 t + b; value = (code - 1.5) * scale. One warp reads 512 contiguous bytes at a time.
++template <int WARPS, int NG>
++__global__ void scan(const uint4* __restrict__ W, const float* __restrict__ S, const Scratch* __restrict__ sc, float* __restrict__ Z, int N, int M) {
++  __shared__ uint2 af[KB * 32];
++  const int tid = threadIdx.x, lane = tid & 31, warp = tid >> 5, g = lane >> 2, t = lane & 3;
++  for (int i = tid; i < KB * 32; i += WARPS * 32) af[i] = sc->af[i];
++  __syncthreads();
++  const int r0 = (blockIdx.x * WARPS + warp) * NG * 8;
++  int c[NG][4];
++#pragma unroll
++  for (int n = 0; n < NG; n++) c[n][0] = c[n][1] = c[n][2] = c[n][3] = 0;
++  for (int gp = 0; gp < 8; gp++) {
++    uint4 w[NG];
++#pragma unroll
++    for (int n = 0; n < NG; n++) w[n] = W[((long)(r0 / 8 + n) * 8 + gp) * 32 + lane];
++#pragma unroll
++    for (int G = 0; G < 2; G++)
++#pragma unroll
++      for (int j = 0; j < 4; j++) {
++        const uint2 a = af[(gp * 8 + G * 4 + j) * 32 + lane];
++#pragma unroll
++        for (int n = 0; n < NG; n++) {
++          const uint32_t b0 = ((G ? w[n].z : w[n].x) >> (2 * j)) & 0x03030303u, b1 = ((G ? w[n].w : w[n].y) >> (2 * j)) & 0x03030303u;
++          mma(c[n][0], c[n][1], c[n][2], c[n][3], a, b0, b1);
++        }
++      }
++  }
++  if (g < M) {
++    const float off = sc->qoff[g];
++#pragma unroll
++    for (int n = 0; n < NG; n++) {
++      const int v = r0 + 8 * n + 2 * t;
++      float2 z = make_float2(((float)c[n][0] - off) * S[v], ((float)c[n][1] - off) * S[v + 1]);
++      *reinterpret_cast<float2*>(&Z[(long)g * N + v]) = z;
++    }
++  }
++}
++
++__global__ void cut(const float* __restrict__ Z, int N, int want, Scratch* sc) {      // one block per row, 1,024 threads
++  static constexpr int BINS = 2048, STRIDE = 16, T = 1024, WP = T / 32;
++  __shared__ int hist[BINS];
++  __shared__ float st[WP][3];
++  const int tid = threadIdx.x;
++  const float* z = Z + (long)blockIdx.x * N;
++  const int n = N / STRIDE;
++  if (!sc->use[blockIdx.x]) { if (tid == 0) sc->cut[blockIdx.x] = INFINITY; return; }
++  float v[16];                                                    // n <= 16 T
++#pragma unroll
++  for (int i = 0; i < 16; i++) { const int j = tid + i * T; v[i] = z[min(j, n - 1) * STRIDE + (j & 15)]; }
++  float s1 = 0.f, s2 = 0.f, mx = -1e30f;
++#pragma unroll
++  for (int i = 0; i < 16; i++) if (tid + i * T < n) { s1 += v[i]; s2 += v[i] * v[i]; mx = fmaxf(mx, v[i]); }
++  for (int o = 16; o; o >>= 1) { s1 += __shfl_xor_sync(~0u, s1, o); s2 += __shfl_xor_sync(~0u, s2, o); mx = fmaxf(mx, __shfl_xor_sync(~0u, mx, o)); }
++  if (tid % 32 == 0) { st[tid / 32][0] = s1; st[tid / 32][1] = s2; st[tid / 32][2] = mx; }
++  hist[tid] = hist[tid + T] = 0;
++  __syncthreads();
++  const int l = tid & 31;
++  s1 = st[l][0]; s2 = st[l][1]; mx = st[l][2];
++  for (int o = 16; o; o >>= 1) { s1 += __shfl_xor_sync(~0u, s1, o); s2 += __shfl_xor_sync(~0u, s2, o); mx = fmaxf(mx, __shfl_xor_sync(~0u, mx, o)); }
++  const float mean = s1 / n, sd = sqrtf(fmaxf(s2 / n - mean * mean, 0.f)), lo = mean + sd, inv = BINS / fmaxf(mx - lo, 1e-20f);
++#pragma unroll
++  for (int i = 0; i < 16; i++) if (tid + i * T < n && v[i] >= lo) atomicAdd(&hist[min(BINS - 1, (int)((v[i] - lo) * inv))], 1);
++  __syncthreads();
++  int sum = hist[BINS - 1 - tid] + hist[BINS - 1 - tid - T];      // warp w: bins (counted from the top) 32 w .. 32 w + 31, and + T
++  int first = hist[BINS - 1 - tid];
++  for (int o = 16; o; o >>= 1) { sum += __shfl_xor_sync(~0u, sum, o); first += __shfl_xor_sync(~0u, first, o); }
++  __syncthreads();
++  int* wt = reinterpret_cast<int*>(st);
++  if (tid % 32 == 0) { wt[tid / 32] = first; wt[tid / 32 + WP] = sum - first; }
++  __syncthreads();
++  if (tid == 0) {
++    int acc = 0, c = 0;
++    while (c < 2 * WP - 1 && acc + wt[c] < want) acc += wt[c++];
++    int b = 32 * c;
++    for (int i = 0; i < 31 && (acc += hist[BINS - 1 - b]) < want; i++) b++;
++    sc->cut[blockIdx.x] = lo + (BINS - 1 - b) / inv;
++  }
++}
++
++// PASS 1: fill -inf, list the tokens above any row's cut. PASS 2: list the other tokens whose upper bound reaches a row's floor.
++template <int M, int PASS>
++__global__ void pick(const float* __restrict__ Z, const float* __restrict__ E, float T, Scratch* sc, int* __restrict__ ids,
++                     __nv_bfloat16* __restrict__ out, long so, int N) {
++  static constexpr int ROWS = 512;                                 // 256 threads
++  __shared__ int list[ROWS];
++  __shared__ int nl;
++  const int tid = threadIdx.x, r0 = blockIdx.x * ROWS;
++  if (tid == 0) nl = 0;
++  float cutv[M], unit[M], dev[M], low[M];
++  bool use[M];
++#pragma unroll
++  for (int q = 0; q < M; q++) {
++    cutv[q] = sc->cut[q]; use[q] = sc->use[q];
++    if (PASS == 2) { unit[q] = sc->unit[q]; dev[q] = T * sc->dev[q]; low[q] = sc->floor_[q]; }
++  }
++  __syncthreads();
++  const __nv_bfloat16 ninf = __ushort_as_bfloat16(0xFF80);
++#pragma unroll
++  for (int i0 = 0; i0 < ROWS / 256; i0++) {
++    const int v = r0 + i0 * 256 + tid;
++    float z[M];
++#pragma unroll
++    for (int q = 0; q < M; q++) z[q] = Z[(long)q * N + v];
++    bool first = false, more = false;
++#pragma unroll
++    for (int q = 0; q < M; q++) first |= z[q] >= cutv[q];
++    if (PASS == 1) {
++#pragma unroll
++      for (int q = 0; q < M; q++) out[q * so + v] = ninf;
++    } else {
++      const float e = E[v];
++#pragma unroll
++      for (int q = 0; q < M; q++) more |= use[q] && !(z[q] * unit[q] + dev[q] * e < low[q]);          // NaN counts as "reaches"
++    }
++    if (PASS == 1 ? first : (more && !first)) list[atomicAdd(&nl, 1)] = v;
++  }
++  __syncthreads();
++  const int n = nl;
++  if (n == 0) return;
++  __shared__ int base;
++  if (tid == 0) base = atomicAdd(&sc->range[2], n);                // range[2] runs on over both passes
++  __syncthreads();
++  for (int i = tid; i < n; i += 256) ids[base + i] = list[i];
++}
++
++// Order-preserving BF16 -> 0..65535; the 20th largest by two 256-bin histograms (high byte, low byte).
++__global__ void kth(const __nv_bfloat16* __restrict__ out, long so, const int* __restrict__ ids, Scratch* sc, int k) {
++  __shared__ int hist[256];
++  __shared__ int hb, rest;
++  static constexpr int T = 256;
++  const int q = blockIdx.x, tid = threadIdx.x, n = sc->range[2];             // the first pass's count
++  const uint16_t* o = reinterpret_cast<const uint16_t*>(out) + q * so;
++  auto key = [&](int i) { const uint32_t b = o[ids[i]]; return (b & 0x8000u) ? 0xFFFFu ^ b : b | 0x8000u; };
++  hist[tid] = 0;
++  __syncthreads();
++  for (int i = tid; i < n; i += T) atomicAdd(&hist[key(i) >> 8], 1);
++  __syncthreads();
++  if (tid == 0) {
++    int acc = 0, b = 255;
++    while (b > 0 && acc + hist[b] < k) acc += hist[b--];
++    hb = b; rest = k - acc;
++  }
++  __syncthreads();
++  const int h = hb;
++  hist[tid] = 0;
++  __syncthreads();
++  for (int i = tid; i < n; i += T) { const uint32_t v = key(i); if ((int)(v >> 8) == h) atomicAdd(&hist[v & 255], 1); }
++  __syncthreads();
++  if (tid == 0) {
++    int acc = 0, b = 255;
++    while (b > 0 && acc + hist[b] < rest) acc += hist[b--];
++    const uint32_t v = (h << 8) | b, bits = (v & 0x8000u) ? v ^ 0x8000u : 0xFFFFu ^ v;
++    const float th = __bfloat162float(__ushort_as_bfloat16((unsigned short)bits));
++    sc->floor_[q] = n < k ? -INFINITY : th - fabsf(th) * 0.0078125f;       // 2^-7: at least one BF16 step
++    if (q == 0) sc->range[1] = n;                                          // where the second pass's tokens start
++  }
++}
++
++extern "C" long ts_scratch_bytes() { return sizeof(Scratch); }
++extern "C" long ts_offset(int what) {
++  switch (what) {
++    case 0: return offsetof(Scratch, range);
++    case 1: return offsetof(Scratch, unit);
++    case 2: return offsetof(Scratch, dev);
++    case 3: return offsetof(Scratch, floor_);
++    case 4: return offsetof(Scratch, cut);
++    case 5: return offsetof(Scratch, use);
++  }
++  return -1;
++}
++
++#define ROWS_SWITCH(CALL) switch (M) { CALL(1) CALL(2) CALL(3) CALL(4) CALL(5) CALL(6) CALL(7) CALL(8) }
++
++// which: bit mask: 1 rotate, 2 scan, 4 cut, 8 pick, 16 kth, 32 pick2 (rescore belongs between 8 and 16, and after 32).
++// token: int32, the rows' input tokens (st ints apart), or null: every row is used.
++extern "C" int ts_run(void* stream, const void* x, long sx, int M, const void* token, long st, const void* W2, const void* S2, const void* E2, const void* sign, void* out, long so,
++                      void* scratch, void* Z, void* ids, int N, int want, float T, int k, int which) {
++  if (M < 1 || M > QMAX || N % 512) return -1;
++  cudaStream_t s = (cudaStream_t)stream;
++  Scratch* sc = (Scratch*)scratch;
++  const float* z = (const float*)Z; const float* e = (const float*)E2;
++  int* id = (int*)ids; __nv_bfloat16* o = (__nv_bfloat16*)out;
++  if (which & 1) rotate<<<QMAX, 256, 0, s>>>((const __nv_bfloat16*)x, sx, M, (const int8_t*)sign, (const int*)token, st, sc);
++  if (which & 2) scan<8, 4><<<N / 256, 256, 0, s>>>((const uint4*)W2, (const float*)S2, sc, (float*)Z, N, M);
++  if (which & 4) cut<<<M, 1024, 0, s>>>(z, N, want, sc);
++  if (which & 8) {
++#define PICK1(m) case m: pick<m, 1><<<N / 512, 256, 0, s>>>(z, e, T, sc, id, o, so, N); break;
++    ROWS_SWITCH(PICK1)
++  }
++  if (which & 16) kth<<<M, 256, 0, s>>>(o, so, id, sc, k);
++  if (which & 32) {
++#define PICK2(m) case m: pick<m, 2><<<N / 512, 256, 0, s>>>(z, e, T, sc, id, o, so, N); break;
++    ROWS_SWITCH(PICK2)
++  }
++  return (int)cudaGetLastError();
++}
+diff --git a/files/manifest.json b/files/manifest.json
+index a7ac7b8..ba3b7bd 100644
+--- a/files/manifest.json
++++ b/files/manifest.json
+@@ -6,7 +6,7 @@
+    "path": "vllm/v1/worker/gpu/model_runner.py",
+    "kind": "edit",
+    "in": "cd497b5435cd4ef5641783b0df4d59911523cc6defa81d1d970ca5566db0e1d8",
+-   "out": "96f12a084624b1268d32a6d540b5214f1f782c12f1130440d6bde001ddc3583e",
++   "out": "1dd1f868edec1dbf52714d0bbdebd01f25080125ae0314720683cce82a4643bf",
+    "diff": "files/edits/vllm/v1/worker/gpu/model_runner.py.diff"
+   },
+   {
+@@ -18,7 +18,7 @@
+   {
+    "path": "vllm/campaign_w8_gemv.py",
+    "kind": "new",
+-   "out": "995f2e48be90f5fda1dc25880f536dfca0bc0a799b079fc86bb41df42b791ef4",
++   "out": "80585cda2ee0bcad6dfa0fd7349a0ecd21b50e17be005b6f3f753111f7cec618",
+    "file": "files/modules/vllm/campaign_w8_gemv.py"
+   },
+   {
+@@ -112,7 +112,7 @@
+   {
+    "path": "vllm/campaign_hc_chain.py",
+    "kind": "new",
+-   "out": "c0e6cc47a06448c508e7cab04651a0d5b1f203393479e2a7bf0fb4ae939203ac",
++   "out": "f12c556b59774856cec55773ab59d873a0243482789d922718059841c5e8d8a1",
+    "file": "files/modules/vllm/campaign_hc_chain.py"
+   },
+   {
+@@ -185,6 +185,44 @@
+    "in": "4da44961cbf751814360b36137a94366647aa3e0d4106d56f53407b3ab116f80",
+    "out": "a32ac57449f1959a6da1049ee2a29f3ceed884eb444c38cc88fc86201086c084",
+    "diff": "files/edits/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py.diff"
++  },
++  {
++   "path": "vllm/b2opt.py",
++   "kind": "new",
++   "out": "a09e0fb678b709f17dcbb84a2df539d623913dff6120b9cff51c609bcc11688e",
++   "file": "files/modules/vllm/b2opt.py"
++  },
++  {
++   "path": "vllm/b2opt_audit.py",
++   "kind": "new",
++   "out": "8759cbf07f20950589b8c88e91c0631c99c9c93eb24be2f66a4acc67b39ef65f",
++   "file": "files/modules/vllm/b2opt_audit.py"
++  },
++  {
++   "path": "vllm/b2opt_head.py",
++   "kind": "new",
++   "out": "0fc8b50bcaba179ddc48879a0eaafaec3219780837442f6a46818561ab9a9143",
++   "file": "files/modules/vllm/b2opt_head.py"
++  },
++  {
++   "path": "vllm/b2opt_warm.py",
++   "kind": "new",
++   "out": "bc9d7766824f15257a631cbbcbb401febdf458a0d10b66d48593e5be9f7b1e43",
++   "file": "files/modules/vllm/b2opt_warm.py"
++  },
++  {
++   "path": "vllm/models/qwen4_exp/nvidia/qsa.py",
++   "kind": "edit",
++   "in": "a62db57d12bd854d0d7057d3d6c14fbbab30cbeea53e5f466ed159a476f8b8a6",
++   "out": "a80ca39746ddb7c1578d1bc74b0dcdaff326e2417b7009748dde806b177881c2",
++   "diff": "files/edits/vllm/models/qwen4_exp/nvidia/qsa.py.diff"
++  },
++  {
++   "path": "vllm/compilation/breakable_cudagraph.py",
++   "kind": "edit",
++   "in": "5878b6b672ef7da0b6d59fe3c8e6671e629fbc6a2812d3d986ba7951dab4833c",
++   "out": "645b80a21943d01c8b9c98cb0b436fd755a5f3b767ac2bfa2d6d4e9f2c9db681",
++   "diff": "files/edits/vllm/compilation/breakable_cudagraph.py.diff"
+   }
+  ]
+-}
+\ No newline at end of file
++}
+diff --git a/files/modules/vllm/b2opt.py b/files/modules/vllm/b2opt.py
+new file mode 100644
+index 0000000..0465c61
+--- /dev/null
++++ b/files/modules/vllm/b2opt.py
+@@ -0,0 +1,128 @@
++# New file of B2-opt (built on github.com/Alssndr0/qwen4-35b-a3b-spark-vllm, Apache-2.0), loaded by vLLM as vllm/b2opt.py; see CHANGES.md.
++"""B2-opt: where the two changes meet the engine. model_runner.load_model calls attach() once, after B2's INT8 conversion;
++model_runner.sample() asks SampleHead for the logits of the rows it is about to sample from.
++
++SampleHead decides per step. The two-stage head (b2opt_head.py) leaves every logit outside its list at -inf, so it may only run
++when the sampler cannot tell: every request of the batch is greedy or samples from at most the top 20, and none uses a feature
++that reads or changes logits outside them. The test is a whitelist over all SamplingParams fields: a field this file does not
++know turns the shortcut off. Prompt log-probabilities, warm-ups and everything else that calls compute_logits never get here.
++
++B2OPT_STATS=<file> writes the step counts of both paths there every 2 s (measurements only)."""
++import json
++import os
++import threading
++import time
++
++import numpy as np
++import torch
++
++from vllm.logger import init_logger
++
++log = init_logger("vllm.b2opt")
++
++# Fields that can make the sampler read or change a logit outside the top 20, with the values that do not.
++HARMLESS = {"presence_penalty": 0.0, "frequency_penalty": 0.0, "repetition_penalty": 1.0, "min_p": 0.0, "min_tokens": 0, "logprobs": None,
++            "logprob_token_ids": None, "structured_outputs": None, "logit_bias": None, "allowed_token_ids": None, "bad_words": None,
++            "_bad_words_token_ids": None, "thinking_token_budget": None}
++# Fields that never touch the logits the sampler gets (watermarks and custom processors are engine-wide and checked in ready()).
++FREE = {"n", "seed", "stop", "stop_token_ids", "ignore_eos", "max_tokens", "prompt_logprobs", "prompt_logprob_token_ids",
++        "prompt_logprob_start", "flat_logprobs", "detokenize", "skip_special_tokens", "spaces_between_special_tokens",
++        "include_stop_str_in_output", "output_kind", "stream_interval", "skip_clone", "output_text_buffer_length", "_eos_token_id",
++        "_all_stop_token_ids", "_watermarking_skipped", "_stop_token_ids_set", "extra_args", "_detokenize_logprobs",
++        "skip_reading_prefix_cache", "repetition_detection", "routed_experts_prompt_start", "trace_decode_token_ids", "watermarking"}
++SAMPLED = {"temperature", "top_k", "top_p"}
++
++
++def harmless(sp, top):
++    """One request: greedy or top-k <= top, and nothing in HARMLESS set."""
++    if not (sp.temperature == 0.0 or 1 <= sp.top_k <= top):
++        return False
++    for f, v in HARMLESS.items():
++        x = getattr(sp, f)
++        if not (x == v or (v is None and not isinstance(x, (int, float)) and not x)):          # an empty list or dict is as good as None
++            return False
++    return True
++
++
++class SampleHead:
++    def __init__(self, runner, owner):
++        from vllm import b2opt_head
++
++        lm_head = owner.lm_head
++        self.lm_head, self.lp = lm_head, owner.logits_processor
++
++        self.top, self.max_rows = b2opt_head.TOP, b2opt_head.QMAX
++        self.two = b2opt_head.TwoStageHead(lm_head.weight.data, lm_head.weight_scale.data)
++        self.two.self_check()
++        self.ok = np.zeros(runner.max_num_reqs, dtype=bool)
++        self.count = {"two_stage": 0, "full": 0}
++        self.usable = None
++        self.keep = False                 # the audit reads the last step's logits
++        if os.environ.get("B2OPT_STATS"):
++            threading.Thread(target=self._write_stats, args=(os.environ["B2OPT_STATS"],), daemon=True).start()
++
++    def ready(self, runner):
++        """Engine-wide conditions, checked at the first sampled step (the sampler is built after the model is loaded)."""
++        from vllm.sampling_params import SamplingParams
++        from vllm.v1.worker.gpu.sample.sampler import Sampler
++
++        s, lp, h = runner.sampler, self.lp, self.lm_head
++        unknown = set(SamplingParams.__struct_fields__) - set(HARMLESS) - FREE - SAMPLED
++        why = [t for t, bad in (
++            (f"unknown sampling parameters {sorted(unknown)}", bool(unknown)), ("custom sampler", type(s) is not Sampler),
++            ("custom logits processors", len(s.logits_processors) != 3), ("NaN count", s.compute_nans),
++            ("sampling mask", s.return_sampling_mask), ("masked tokens", runner.masked_token_ids is not None),
++            ("batch sharding", runner.batch_sharder is not None), ("tensor parallelism", h.tp_size != 1),
++            ("scaled or capped logits", lp.scale != 1.0 or lp.soft_cap is not None or lp.logits_as_input),
++            ("padded vocabulary", lp.org_vocab_size != self.two.n)) if bad]
++        log.info("[B2-opt] two-stage head %s", "off: " + "; ".join(why) if why else "on for greedy and top-k <= %d requests" % self.top)
++        return not why
++
++    def add_request(self, idx, sampling_params):
++        self.ok[idx] = harmless(sampling_params, self.top)
++
++    def __call__(self, runner, x, input_batch, grammar_output):
++        """The logits of the rows x [M, K] this step samples from."""
++        if self.usable is None:
++            self.usable = self.ready(runner)
++        idx = input_batch.idx_mapping_np
++        if (self.usable and grammar_output is None and 0 < x.shape[0] <= self.max_rows and x.dtype == torch.bfloat16
++                and x.stride(1) == 1 and idx.size and idx.min() >= 0 and self.ok[idx].all()):
++            self.count["two_stage"] += 1
++            y = self.two(x, input_batch.input_ids[input_batch.logits_indices])
++            if self.keep:
++                self.last = y
++            return y
++        self.count["full"] += 1
++        return runner.model_state.compute_sample_logits(x)
++
++    def _write_stats(self, path):
++        last = None
++        while True:
++            time.sleep(2)
++            now = dict(self.count)
++            if now != last:
++                with open(path + ".tmp", "w") as f:
++                    json.dump(now, f)
++                os.replace(path + ".tmp", path)
++                last = now
++
++
++def attach(runner):
++    """Returns the SampleHead for model_runner.sample(), or None (B2OPT_HEAD unset)."""
++    from vllm import b2opt_warm
++
++    if b2opt_warm.ON:
++        b2opt_warm.setup(runner.model)
++    if os.environ.get("B2OPT_HEAD", "0") != "1":
++        return None
++    owner = next((m for m in runner.model.modules() if getattr(getattr(m, "lm_head", None), "_campaign_w8_head", False)), None)
++    if owner is None:
++        log.warning("[B2-opt] two-stage head off: the target head is not B2's INT8 head (VP_W8_LMHEAD)")
++        return None
++    head = SampleHead(runner, owner)
++    if os.environ.get("B2OPT_AUDIT", "0") == "1":
++        from vllm import b2opt_audit
++
++        b2opt_audit.install(runner, head)
++    return head
+diff --git a/files/modules/vllm/b2opt_audit.py b/files/modules/vllm/b2opt_audit.py
+new file mode 100644
+index 0000000..a74dcbc
+--- /dev/null
++++ b/files/modules/vllm/b2opt_audit.py
+@@ -0,0 +1,131 @@
++# New file of B2-opt (built on github.com/Alssndr0/qwen4-35b-a3b-spark-vllm, Apache-2.0), loaded by vLLM as vllm/b2opt_audit.py; see CHANGES.md.
++"""B2-opt, measurements only (B2OPT_AUDIT=1; never on in a timed run): after every step that used the two-stage head, B2's own
++head and B2's sampler run on the same hidden states, the same drafts and the same random numbers, and the two are compared.
++The step's result stays the two-stage one, so the audited trajectory is B2-opt's own.
++
++Per step, for the rows the sampler can read (input token >= 0; a withdrawn draft's row is never read):
++  top 20     every token whose B2 logit reaches the 20th best (ties included) must be listed;
++  logits     every listed logit must equal B2's bit for bit;
++  filtered   the logits after temperature, top-k and top-p must be equal over the whole vocabulary;
++  outcome    the accepted drafts and the tokens drawn must be equal.
++Also recorded: how far the 2-bit estimates are off, in their own standard deviations, and how many tokens were listed.
++All counters live on the GPU; a thread writes them to B2OPT_AUDIT_FILE every 2 s. No text and no token ids are written.
++
++B2OPT_AUDIT_CONTROL=1 checks the audit itself: the first CONTROL_STEPS steps run with a list that is far too short, the next ones with
++row scales that are off by 2^-8. Both must show up in the counters."""
++import json
++import os
++import threading
++import time
++
++import torch
++
++from vllm.logger import init_logger
++
++log = init_logger("vllm.b2opt_audit")
++
++COUNTS = ("steps", "rows_read", "rows_not_read", "rows_top20_incomplete", "tokens_top20_missing", "unread_rows_top20_incomplete",
++          "listed_logits", "listed_logits_not_bit_equal", "top20_logits", "top20_logits_not_bit_equal", "rows_filtered_logits_differ",
++          "steps_accepted_count_differs", "steps_tokens_differ", "tokens_two_stage", "tokens_b2", "steps_without_drafts", "drafts")
++BINS, WIDTH = 64, 0.25
++CONTROL, CONTROL_STEPS = os.environ.get("B2OPT_AUDIT_CONTROL", "0") == "1", 300
++
++
++class Audit:
++    def __init__(self, head, device):
++        self.head, self.two = head, head.two
++        head.keep = True
++        self.n = torch.zeros(len(COUNTS), dtype=torch.int64, device=device)
++        self.worst = torch.tensor([0.0, 0.0, 1e9], device=device)      # largest error: all, top-20; smallest gap of an unlisted token
++        self.hist = torch.zeros(2, BINS, dtype=torch.float64, device=device)
++        self.listed = torch.zeros(400000, 2, dtype=torch.int32, device=device)
++        self.k, self.short_list = 0, None
++        lib, s = self.two.lib, self.two.scratch
++        self.unit, self.dev, _ = (s[lib.ts_offset(w):lib.ts_offset(w) + 32].view(torch.float32) for w in (1, 2, 3))
++        self.file = os.environ.get("B2OPT_AUDIT_FILE", "/tmp/b2opt_audit.json")
++        threading.Thread(target=self._write, args=(device,), daemon=True).start()
++
++    def step(self, runner, x, batch, result):
++        two, m = self.two, x.shape[0]
++        b = self.head.last
++        a = runner.model_state.compute_sample_logits(x)                       # B2's INT8 head, B2's code path
++        read = batch.input_ids[batch.logits_indices] >= 0
++        r = read[:, None]
++        af = a.float()
++        best20 = af.topk(two.top, dim=-1).values[:, -1:]
++        need = af >= best20
++        listed = ~torch.isinf(b)
++        differ = a.view(torch.int16) != b.view(torch.int16)
++        lost = need & ~listed
++        # the logits after temperature, top-k, top-p: what the sampler draws from
++        args = (batch.expanded_idx_mapping, batch.idx_mapping, batch.idx_mapping_np, batch.positions[batch.logits_indices],
++                batch.input_ids[batch.logits_indices], batch.expanded_local_pos, batch.seq_lens_cpu_upper_bound.numpy())
++        fa = runner.sampler.apply_sampling_params(a, *args)
++        fb = runner.sampler.apply_sampling_params(b, *args)
++        filtered = ((fa != fb) & need).any(-1) if fa is a else (fa != fb).any(-1)          # greedy: no filter runs, only the top matters
++        # the sampler itself, on B2's logits
++        drafts = batch.num_draft_tokens
++        if drafts == 0 or runner.rejection_sampler is None:
++            ref = runner.sampler(a, batch)
++        else:
++            ref = runner.rejection_sampler(a, batch, runner.speculator.draft_logits)
++        got = result[0]
++        valid = torch.arange(got.sampled_token_ids.shape[1], device=x.device)[None, :] < got.num_sampled[:, None]
++        tokens = ((got.sampled_token_ids != ref.sampled_token_ids) & valid).any()
++        self.n += torch.stack([v.long() for v in (
++            read.new_ones(()), read.sum(), (~read).sum(), (lost.any(-1) & read).sum(), (lost & r).sum(), (lost.any(-1) & ~read).sum(),
++            listed.sum(), (differ & listed).sum(), (need & r).sum(), (differ & need & r).sum(), (filtered & read).sum(),
++            (got.num_sampled != ref.num_sampled).any(), tokens, got.num_sampled.sum(), ref.num_sampled.sum(),
++            read.new_full((), drafts == 0), (read.sum() - batch.num_reqs))])
++        est, dev = two.z[:m] * self.unit[:m, None], self.dev[:m, None] * two.e2
++        off = ((af - est) / dev).abs()
++        far = torch.where(r & ~listed, (best20 - est) / dev, 1e9)
++        self.worst[:2] = torch.maximum(self.worst[:2], torch.stack([(off * r).max(), (off * (need & r)).max()]))
++        self.worst[2] = torch.minimum(self.worst[2], far.min())
++        self.hist[0] += torch.histc(off[read], BINS, 0, BINS * WIDTH).double()
++        self.hist[1] += torch.histc(off[need & r], BINS, 0, BINS * WIDTH).double()
++        if self.k < len(self.listed):
++            self.listed[self.k, 0].copy_(two.mid[0])
++            self.listed[self.k, 1].copy_(two.hi[0])
++        self.k += 1
++
++    def _write(self, device):
++        torch.cuda.set_device(device)
++        side, last = torch.cuda.Stream(), -1
++        while True:
++            time.sleep(2)
++            k = self.k
++            if k == last or k == 0:
++                continue
++            with torch.cuda.stream(side), torch.inference_mode():
++                n, w, h = self.n.cpu().tolist(), self.worst.cpu().tolist(), self.hist.cpu().tolist()
++                li = self.listed[:min(k, len(self.listed))].cpu().float()
++            q = lambda v: [int(torch.quantile(v[-1000000:], p)) for p in (.5, .9, .99, .999, 1.0)]
++            out = {**({"control_short_list": self.short_list, "control_wrong_scale": "counts below"} if CONTROL else {}), "counts": dict(zip(COUNTS, n)), "largest_error_sd": {"all_tokens": w[0], "top20_tokens": w[1]},
++                   "smallest_gap_of_an_unlisted_token_sd": w[2], "error_histogram": {"bin_width_sd": WIDTH, "all_tokens": h[0], "top20_tokens": h[1]},
++                   "listed_tokens_p50_p90_p99_p999_max": {"first_pass": q(li[:, 0]), "both_passes": q(li[:, 1])}, "paths": dict(self.head.count)}
++            with open(self.file + ".tmp", "w") as f:
++                json.dump(out, f, indent=1)
++            os.replace(self.file + ".tmp", self.file)
++            last = k
++
++
++def install(runner, head):
++    audit, orig, two = Audit(head, head.two.q8.device), runner.sample, head.two
++    good = two.want, two.t, two.s8
++    if CONTROL:
++        two.want, two.t = 1, -1e6                      # one pass of about 16 tokens per row, no second pass
++
++    def sample(hidden_states, input_batch, grammar_output):
++        if CONTROL and audit.k == CONTROL_STEPS and audit.short_list is None:
++            audit.short_list = dict(zip(COUNTS, audit.n.cpu().tolist()))
++            audit.n.zero_()
++            two.want, two.t, two.s8 = good[0], good[1], good[2] * (1 + 2 ** -8)
++        before = head.count["two_stage"]
++        result = orig(hidden_states, input_batch, grammar_output)
++        if head.count["two_stage"] > before:
++            audit.step(runner, hidden_states[input_batch.logits_indices], input_batch, result)
++        return result
++
++    runner.sample = sample
++    log.info("[B2-opt] audit on: every two-stage step is repeated with B2's head and sampler")
+diff --git a/files/modules/vllm/b2opt_head.py b/files/modules/vllm/b2opt_head.py
+new file mode 100644
+index 0000000..c32174b
+--- /dev/null
++++ b/files/modules/vllm/b2opt_head.py
+@@ -0,0 +1,152 @@
++# New file of B2-opt (built on github.com/Alssndr0/qwen4-35b-a3b-spark-vllm, Apache-2.0), loaded by vLLM as vllm/b2opt_head.py; see CHANGES.md.
++"""B2-opt, change 1: the target's output head in two stages, for the verify step of one stream (up to 8 rows).
++
++B2's INT8 head reads 509 MB for every step and the sampler then uses the 20 best tokens of each row. Here a 2-bit copy of the
++same head (127 MB, after a random sign flip and a Hadamard rotation) estimates every token's logit, and only the tokens that can
++be in the top 20 get B2's own INT8 dot product; all others are -inf. What makes it safe, step by step:
++
++  1. The listed tokens go through _rescore_kernel: campaign_w8_gemv._w8_gemv_kernel's loop with a list of output columns
++     instead of all of them (same tiles, same tl.dot, same rounding), so a listed token's logit is B2's logit.
++  2. The first pass rescores about 16 * WANT tokens per row and takes the 20th best exact logit, one BF16 step lower, as the
++     row's floor. The second pass rescores every other token whose estimate plus T standard deviations of its error reaches
++     the floor, however many there are. A flat distribution therefore widens the list by itself.
++  3. b2opt.SampleHead uses the shortcut only if every request of the batch samples from at most the top 20 (or greedily) and
++     nothing it asks for could read or raise a logit outside it (log-probabilities, penalties, bias, grammar, ...).
++     Anything else, prompt log-probabilities included, runs B2's INT8 head as before.
++
++Switches: B2OPT_HEAD=1 turns it on; B2OPT_HEAD_SO=<libtwostage.so>; B2OPT_HEAD_WANT, B2OPT_HEAD_T (WANT, T_SIGMA below)."""
++import ctypes
++import os
++
++import torch
++import triton
++import triton.language as tl
++
++from vllm import campaign_w8_gemv as w8
++from vllm.logger import init_logger
++
++log = init_logger("vllm.b2opt_head")
++
++QMAX = 8          # rows of the tensor-core fragments in two_stage.cu
++TOP = 20          # the exact set kept complete
++WANT = int(os.environ.get("B2OPT_HEAD_WANT", "32"))       # sample tokens above the first cut (x 16 = tokens per row)
++T_SIGMA = float(os.environ.get("B2OPT_HEAD_T", "7"))
++RESCORE_PROGRAMS = 96
++
++
++@triton.jit
++def _rescore_kernel(X, Q, S, IDS, LO, HI, Y, M, N, K, SX, SQ, SY, NPROG,
++                    BN: tl.constexpr, BK: tl.constexpr, MP: tl.constexpr):
++    """campaign_w8_gemv._w8_gemv_kernel for the output columns IDS[LO : HI]; program p does tiles p, p + NPROG, ..."""
++    lo = tl.load(LO)
++    hi = tl.load(HI)
++    rows = tl.arange(0, MP)
++    for i in range(lo + tl.program_id(0) * BN, hi, NPROG * BN):
++        idx = i + tl.arange(0, BN)
++        cols = tl.load(IDS + idx, idx < hi, other=0)
++        acc = tl.zeros((MP, BN), tl.float32)
++        for k0 in range(0, K, BK):
++            ks = k0 + tl.arange(0, BK)
++            w = tl.load(Q + cols[None, :].to(tl.int64) * SQ + ks[:, None], (cols[None, :] < N) & (ks[:, None] < K),
++                        other=0)
++            x = tl.load(X + rows[:, None] * SX + ks[None, :], (rows[:, None] < M) & (ks[None, :] < K), other=0)
++            acc += tl.dot(x, w.to(x.dtype))
++        s = tl.load(S + cols, cols < N, other=0.0)
++        acc = acc * s[None, :]
++        tl.store(Y + rows[:, None] * SY + cols[None, :], acc.to(Y.dtype.element_ty),
++                 (rows[:, None] < M) & (idx[None, :] < hi))
++
++
++def _hadamard(k, dev):
++    h = torch.ones(1, 1, device=dev)
++    while h.shape[0] < k:
++        h = torch.cat([torch.cat([h, h], 1), torch.cat([h, -h], 1)], 0)
++    return h
++
++
++def _lib():
++    lib = ctypes.CDLL(os.environ.get("B2OPT_HEAD_SO", "/pfk/ts-head/libtwostage.so"))
++    lib.ts_scratch_bytes.restype = lib.ts_offset.restype = ctypes.c_long
++    p, n, i = ctypes.c_void_p, ctypes.c_long, ctypes.c_int
++    lib.ts_run.argtypes = [p, p, n, i, p, n, p, p, p, p, p, n, p, p, p, i, i, ctypes.c_float, i, i]
++    return lib
++
++
++class TwoStageHead:
++    """q8 [N, 2048] INT8, s8 [N] fp32: B2's converted head. The 2-bit copy is made from it, so B2's logits are the reference."""
++
++    def __init__(self, q8, s8, want=WANT, t_sigma=T_SIGMA, seed=0):
++        dev = q8.device
++        n, k = q8.shape
++        assert k == 2048 and n % 512 == 0 and q8.stride(1) == 1, (n, k)
++        self.lib, self.q8, self.s8, self.n, self.k, self.want, self.t, self.top = _lib(), q8, s8, n, k, want, t_sigma, TOP
++        g = torch.Generator(device="cpu").manual_seed(seed)
++        self.sign = (torch.randint(0, 2, (k,), generator=g) * 2 - 1).to(torch.int8).to(dev)
++        rot = self.sign.float()[:, None] * _hadamard(k, dev) / k ** 0.5
++        self.w2 = torch.empty(n, k // 4, dtype=torch.uint8, device=dev)
++        self.s2 = torch.empty(n, dtype=torch.float32, device=dev)
++        self.e2 = torch.empty(n, dtype=torch.float32, device=dev)
++        shifts = torch.tensor([1, 4, 16, 64], device=dev, dtype=torch.uint8)
++        for i in range(0, n, 16384):
++            w = (q8[i:i + 16384].float() * s8[i:i + 16384, None]) @ rot
++            rms = w.pow(2).mean(1, keepdim=True).sqrt().clamp_min(1e-20)
++            best = err = None
++            for f in (.7, .8, .9, 1.0, 1.1, 1.2):                # step of the 4 levels -1.5, -0.5, 0.5, 1.5
++                c = torch.clamp(torch.floor(w / (rms * f)), -2, 1) + 0.5
++                e = (c * rms * f - w).pow(2).sum(1, keepdim=True)
++                best, err = (c, e) if best is None else (torch.where(e < err, c, best), torch.minimum(e, err))
++            s = w.pow(2).sum(1) / (w * best).sum(1).clamp_min(1e-20)          # makes the residual orthogonal to w: unbiased
++            self.s2[i:i + 16384] = s
++            self.e2[i:i + 16384] = (w - s[:, None] * best).pow(2).sum(1).sqrt()
++            u = (best + 1.5).round().to(torch.uint8).view(-1, 8, 2, 4, 2, 4, 4)          # gp, G, j, r, t, b
++            b = (u.permute(0, 1, 5, 2, 4, 6, 3) * shifts).sum(-1).to(torch.uint8)        # token, gp, t, G, r, b
++            m = b.shape[0]
++            self.w2[i:i + 16384] = b.reshape(m // 8, 8, 8, 64).permute(0, 2, 1, 3).reshape(m, k // 4)
++        self.scratch = torch.zeros(self.lib.ts_scratch_bytes(), dtype=torch.uint8, device=dev)
++        r = self.lib.ts_offset(0)
++        rng = self.scratch[r:r + 16].view(torch.int32)
++        self.lo, self.mid, self.hi = rng[0:1], rng[1:2], rng[2:3]
++        self.z = torch.empty(QMAX, n, dtype=torch.float32, device=dev)
++        self.ids = torch.empty(n, dtype=torch.int32, device=dev)
++
++    def _run(self, x, token, out, which):
++        tp, st = (None, 0) if token is None else (token.data_ptr(), token.stride(0))
++        r = self.lib.ts_run(torch.cuda.current_stream().cuda_stream, x.data_ptr(), x.stride(0), x.shape[0], tp, st, self.w2.data_ptr(),
++                            self.s2.data_ptr(), self.e2.data_ptr(), self.sign.data_ptr(), out.data_ptr(), out.stride(0),
++                            self.scratch.data_ptr(), self.z.data_ptr(), self.ids.data_ptr(), self.n, self.want, self.t, self.top, which)
++        assert r == 0, f"b2opt_head: launch failed ({r})"
++
++    def _rescore(self, x, out, lo):
++        bn, bk, warps, stages = w8.GEMV_DEFAULT
++        _rescore_kernel[(RESCORE_PROGRAMS,)](x, self.q8, self.s8, self.ids, lo, self.hi, out, x.shape[0], self.n, self.k,
++                                             x.stride(0), self.q8.stride(0), out.stride(0), RESCORE_PROGRAMS, BN=bn, BK=bk,
++                                             MP=16, num_warps=warps, num_stages=stages)
++
++    def __call__(self, x, token=None, out=None):
++        """x [M <= 8, 2048] BF16 -> logits [M, N] BF16, -inf where the token was not rescored. token [M] int32: the rows' input
++        tokens; a row with -1 (a withdrawn draft) is never sampled from, so it lists no tokens of its own."""
++        if out is None:
++            out = torch.empty(x.shape[0], self.n, dtype=torch.bfloat16, device=x.device)
++        self._run(x, token, out, 1 | 2 | 4 | 8)
++        self._rescore(x, out, self.lo)
++        self._run(x, token, out, 16 | 32)
++        self._rescore(x, out, self.mid)
++        return out
++
++    def self_check(self, steps=32):
++        """At the start: compile the kernel variants and compare with B2's head on random rows made from output rows (so that
++        they have a clear top 20). Raises if a listed logit differs from B2's or a top-20 token is not listed."""
++        g = torch.Generator(device=self.q8.device).manual_seed(1)
++        for i in range(steps):
++            m = 1 + i % QMAX
++            mix = torch.randint(0, self.n, (m, 24), generator=g, device=self.q8.device)
++            x = (self.q8[mix].float() * self.s8[mix][..., None]).sum(1)
++            x = (x + 0.5 * x.pow(2).mean(1, keepdim=True).sqrt() * torch.randn(x.shape, generator=g, device=x.device)).to(torch.bfloat16)
++            y, z = self(x), w8.w8_linear(x, self.q8, self.s8)
++            listed = ~torch.isinf(y)
++            need = z >= z.float().topk(TOP, dim=-1).values[:, -1:]
++            bad = int((y != z)[listed].sum()), int((need & ~listed).sum())
++            if bad != (0, 0):
++                raise RuntimeError(f"b2opt_head self-check failed: {bad[0]} listed logits differ, {bad[1]} top-{TOP} tokens not listed")
++        log.info("[B2-opt] two-stage head: self-check passed (%d calls); 2-bit copy %.1f MB, first pass about %d tokens per row, margin "
++                 "%.1f standard deviations", steps, self.w2.numel() / 1e6, 16 * self.want, self.t)
+diff --git a/files/modules/vllm/b2opt_warm.py b/files/modules/vllm/b2opt_warm.py
+new file mode 100644
+index 0000000..db2a76c
+--- /dev/null
++++ b/files/modules/vllm/b2opt_warm.py
+@@ -0,0 +1,113 @@
++# New file of B2-opt (built on github.com/Alssndr0/qwen4-35b-a3b-spark-vllm, Apache-2.0), loaded by vLLM as vllm/b2opt_warm.py; see CHANGES.md.
++"""B2-opt, change 2: throttled read-ahead into the L2 cache, for verify steps of up to 16 rows.
++
++Between two weight-heavy kernels of a layer run small kernels that compute and leave the memory bus idle: the GDN state
++kernels after the input projection, the sparse attention after the query-key-value projection. During them a side stream
++reads the weights that come next (the output projection; in attention layers also the expert mixer's hyper-connection)
++into the 24 MB L2 cache, so the kernel that needs them finds them there.
++
++  - It only reads. Results cannot change: nothing the model uses is written, and no kernel waits for anything new except the
++    joins below.
++  - It is throttled: PROGRAMS x 128 reads of 32 bytes in flight, about 190 GB/s. Unthrottled, it slows the small kernels down
++    by as much as it saves. The PTX prefetch hint is mostly dropped by the hardware, so these are real loads.
++  - A captured CUDA graph has to end with its side streams joined: join() makes the main stream wait for a read-ahead that
++    was launched one mixer earlier (by then it is over), and every graph segment ends with join(0).
++
++Switches: B2OPT_WARM=1 turns it on; B2OPT_WARM_PROGRAMS (32)."""
++import os
++import re
++
++import torch
++import triton
++import triton.language as tl
++
++from vllm.logger import init_logger
++
++log = init_logger("vllm.b2opt_warm")
++
++ON = os.environ.get("B2OPT_WARM", "0") == "1"
++PROGRAMS = int(os.environ.get("B2OPT_WARM_PROGRAMS", "32"))
++STEP = 128
++MAX_ROWS = 16              # the row counts campaign_w8_gemv.w8_gemv serves
++GDN_IN = 12288             # output rows of in_proj_qkvz
++FINAL_MIXER = (256, 8192)  # the last kernel of a forward pass that reads weights
++_MAP = {}                  # address of a layer's input projection -> the weights to read ahead
++_PENDING = []              # [event, mixers since]: read-ahead in the open graph segment that is not joined yet
++_SIDE, _FLAG = {}, {}
++
++
++@triton.jit
++def _read_kernel(P, NWORDS, FLAG, NPROG: tl.constexpr, STEP: tl.constexpr):
++    """One 4-byte load per 32-byte sector. Every thread waits for its last load before the next one (the address depends on
++    it), which is the throttle. FLAG is written only if a load returns one arbitrary value; nothing reads it."""
++    pid = tl.program_id(0)
++    n = NWORDS // (8 * STEP * NPROG)
++    acc = tl.zeros((STEP,), tl.int32)
++    base = P + (pid * STEP + tl.arange(0, STEP)) * 8
++    for i in range(0, n):
++        acc = tl.load(base + i * (8 * STEP * NPROG) + (acc == 0x7FEDCBA9).to(tl.int32))
++    tl.store(FLAG + tl.arange(0, STEP), acc, mask=acc == 0x7FEDCBA9)
++
++
++def setup(model):
++    """After campaign_vp_w8.convert_target: which weights follow each layer's compute kernels."""
++    n = {}
++    for name, m in model.named_modules():
++        if re.search(r"(visual|mtp|draft)", name):
++            continue
++        for kind, i, o in (("linear_attn", "in_proj_qkvz", "out_proj"), ("self_attn", "qkv_proj", "o_proj")):
++            if not (name.endswith(kind) and hasattr(m, i) and hasattr(m, o)):
++                continue
++            w = [getattr(m, o).weight.data]
++            if kind == "self_attn":
++                for hn, h in model.get_submodule(name.rpartition(".")[0]).named_modules():
++                    if re.search(r"mlp.*(input_mix_weight_down_block_inject|input_mix_weight_up)$", hn) and hasattr(h, "vp_q8"):
++                        w.append(h.vp_q8)
++            assert all(t.dtype == torch.int8 for t in w), name
++            _MAP[getattr(m, i).weight.data.data_ptr()] = w
++            n.setdefault(kind, []).append(sum(t.numel() for t in w))
++    log.info("[B2-opt] read-ahead: %s, %d programs", ", ".join(f"{k} {len(v)} layers x {v[0] / 1e6:.1f} MB" for k, v in n.items()), PROGRAMS)
++
++
++def join(age):
++    """The current stream waits for every read-ahead launched at least `age` mixers ago."""
++    for e in [e for e in _PENDING if e[1] >= age]:
++        e[0].wait(torch.cuda.current_stream())
++        _PENDING.remove(e)
++
++
++def launch(weight):
++    """Start reading what follows the layer whose input projection is `weight`, once the work queued so far is done."""
++    ahead = _MAP.get(weight.data_ptr())
++    if not ahead:
++        return
++    join(0)
++    if "s" not in _SIDE:
++        _SIDE["s"] = torch.cuda.Stream()
++    side, start = _SIDE["s"], torch.cuda.Event()
++    start.record(torch.cuda.current_stream())
++    with torch.cuda.stream(side):
++        start.wait(side)
++        for t in ahead:
++            flag = _FLAG.setdefault(t.device, torch.empty(4096, dtype=torch.int32, device=t.device))
++            _read_kernel[(PROGRAMS,)](t.view(torch.int32), t.numel() // 4, flag, NPROG=PROGRAMS, STEP=STEP, num_warps=4)
++        if torch.cuda.is_current_stream_capturing():
++            done = torch.cuda.Event()
++            done.record(side)
++            _PENDING.append([done, 0])
++
++
++def before_gemv(q):
++    if q.shape == FINAL_MIXER:
++        join(0)
++
++
++def after_gemv(q):
++    if q.shape[0] == GDN_IN:         # attention layers start theirs where the attention kernels start (qsa._run_qsa)
++        launch(q)
++
++
++def at_mixer():
++    join(1)
++    for e in _PENDING:
++        e[1] += 1
+diff --git a/files/modules/vllm/campaign_hc_chain.py b/files/modules/vllm/campaign_hc_chain.py
+index 1f415ee..1c7f89c 100644
+--- a/files/modules/vllm/campaign_hc_chain.py
++++ b/files/modules/vllm/campaign_hc_chain.py
+@@ -1,4 +1,5 @@
+ # New file in github.com/Alssndr0/qwen4-35b-a3b-spark-vllm (Apache-2.0), loaded by vLLM as vllm/campaign_hc_chain.py; see PATCHES.md.
++# Modified by B2-opt (see CHANGES.md): read-ahead calls.
+ """(hd1-v2 = hd1-v1 + VP_HD1_MAXM: calls above it keep today's path; DECISIONS HD1b.)
+ hd1-v1 (campaign 2, DECISIONS HD1): the hyper-connection chain of a combine mixer on its INT8 copies, for decode
+ and verify batches (<= 128 rows), in two kernels instead of four.
+@@ -19,6 +20,8 @@ import torch
+ import triton
+ import triton.language as tl
+ 
++from vllm import b2opt_warm as _warm  # B2-opt: read-ahead
++
+ 
+ @triton.jit
+ def _prefetch_l2(ptrs):
+@@ -145,6 +148,8 @@ def supported(xn, qd, qu, lowrank, hc):
+ 
+ def hd1_down(xn, qd, sd, qu, lowrank, hc, launch):
+     """K1: (d [M, N] BF16 = the INT8 linear's output, t [M, lowrank] BF16 = hc_silu(d[:, :lowrank]))."""
++    if _warm.ON:
++        _warm.at_mixer()
+     ks, bk, w1, pf = launch[0], launch[1], launch[2], launch[3]
+     m, k = xn.shape
+     n = qd.shape[0]
+diff --git a/files/modules/vllm/campaign_w8_gemv.py b/files/modules/vllm/campaign_w8_gemv.py
+index ca40824..cd205fb 100644
+--- a/files/modules/vllm/campaign_w8_gemv.py
++++ b/files/modules/vllm/campaign_w8_gemv.py
+@@ -1,4 +1,5 @@
+ # New file in github.com/Alssndr0/qwen4-35b-a3b-spark-vllm (Apache-2.0), loaded by vLLM as vllm/campaign_w8_gemv.py; see PATCHES.md.
++# Modified by B2-opt (see CHANGES.md): read-ahead calls.
+ """(pf-w8 = vp-w8dense-v5 + prefill-chunk GEMM launches, bit-identical; vp-w8dense-v5 = v4 + the KT3 hc rows in the mid-row table.) Campaign patch w8gemv-v3 (= v2 + measured GEMM launches; qwen4-35b-spark, DECISIONS W8G / W8G2): decode-size INT8 W8A16 GEMV for the c3l3 serve's
+ per-output-channel INT8 dense layers. Weight: plain row-major INT8 [N, K] (q = round(w / s), s = row absmax / 127),
+ scale s as BF16-rounded fp32 [N] (the value GPTQ-Marlin's channelwise scale holds). INT8 -> BF16 is exact; the dot runs
+@@ -8,6 +9,8 @@ import torch
+ import triton
+ import triton.language as tl
+ 
++from vllm import b2opt_warm as _warm  # B2-opt: read-ahead
++
+ MAX_M = 16
+ 
+ 
+@@ -44,11 +47,15 @@ def supported(x: torch.Tensor, q: torch.Tensor) -> bool:
+ def w8_gemv(x, q, s, bn: int = 32, bk: int = 512, warps: int = 4, stages: int = 3, out=None):
+     m, k = x.shape
+     n = q.shape[0]
++    if _warm.ON:
++        _warm.before_gemv(q)
+     if out is None:
+         out = torch.empty((m, n), dtype=x.dtype, device=x.device)
+     _w8_gemv_kernel[(triton.cdiv(n, bn),)](x, q, s, out, m, n, k, x.stride(0), q.stride(0), out.stride(0),
+                                             BN=bn, BK=bk, MP=16, num_warps=warps,
+                                             num_stages=stages)
++    if _warm.ON:
++        _warm.after_gemv(q)
+     return out
+ 
+ 
+diff --git a/run.sh b/run.sh
+index ded330d..92d799e 100755
+--- a/run.sh
++++ b/run.sh
+@@ -1,4 +1,8 @@
+ #!/usr/bin/env bash
++# B2-opt: github.com/Alssndr0/qwen4-35b-a3b-spark-vllm at dceb73b plus two changes to the verify step of a single stream
++# (two-stage output head, read-ahead), a trained drafter and two draft settings; CHANGES.md says what they do. B2OPT_HEAD=0 /
++# B2OPT_WARM=0 turns a change off, DRAFTER=radixark uses the drafter of B2 (with the draft settings of 2026-12-24, 1.5 and 0.21),
++# MBX_DFLASH_DRAFT_SCALE=1 VP_CUT_TAU=0.09,4:0.15 on top of that is the draft side of B2.
+ # Qwen4-35B-A3B (RadixArk NVFP4) + DFlash2 on ONE DGX Spark, on vLLM: fetch and check the models, then serve an
+ # OpenAI-compatible API.
+ #   ./run.sh                     fetch (first run), check, boot, wait until healthy
+@@ -19,9 +23,14 @@ DRAFT_REV=cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7
+ IMAGE=myllmbox/qwen4-35b-a3b-vllm:v1@sha256:0ce8fa44f839e35f36d061eac777957f6a6a112efb13aace53304572237e6b34
+ PORT="${PORT:-8000}"
+ HOST="${HOST:-127.0.0.1}"
+-NAME="${NAME:-qwen4-35b-a3b}"
++NAME="${NAME:-qwen4-35b-a3b-b2opt}"
+ TARGET_DIR="${TARGET_DIR:-$K/models/Qwen4-35B-A3B-NVFP4}"
+-DRAFT_DIR="${DRAFT_DIR:-$K/models/Qwen4-35B-A3B-Dflash2}"
++DRAFTER="${DRAFTER:-trained}"      # trained: ../drafter, checked against drafter.sha256; radixark: DRAFT_REPO above
++case "$DRAFTER" in
++  trained)  DRAFT_DIR="${DRAFT_DIR:-$(dirname "$K")/drafter}"; : "${MBX_DFLASH_DRAFT_SCALE:=1.2}" "${VP_CUT_TAU:=0.18,4:0.15}" ;;
++  radixark) DRAFT_DIR="${DRAFT_DIR:-$K/models/Qwen4-35B-A3B-Dflash2}"; : "${MBX_DFLASH_DRAFT_SCALE:=1.5}" "${VP_CUT_TAU:=0.21,4:0.15}" ;;
++  *) echo "✗ DRAFTER is trained or radixark"; exit 1 ;;
++esac
+ GPU_UTIL="${GPU_UTIL:-0.80}"
+ CPUSET="${CPUSET:-5-9,15-19}"      # the GB10's ten Cortex-X925 cores; the other ten are slower A725 cores
+ 
+@@ -35,7 +44,8 @@ ENVS=(
+   -e MBX_DEPTH_DEMOTE=0,0
+   -e 'MBX_DEPTH_CEIL=[4 -> 7, 8 -> 7]'
+   -e VP_COPY_MIN=5
+-  -e VP_CUT_TAU=0.09,4:0.15
++  -e VP_CUT_TAU="$VP_CUT_TAU"
++  -e MBX_DFLASH_DRAFT_SCALE="$MBX_DFLASH_DRAFT_SCALE"
+   -e MBX_DEPTH_SYNCFREE=1
+   -e MBX_DFLASH_DRAFT_HEAD=nvfp4
+   -e VLLM_USE_RUST_FRONTEND=1
+@@ -92,6 +102,8 @@ ENVS=(
+   -e VP_JX=1
+   -e VP_RR_SPARES=2
+   -e VP_XB=1
++  -e B2OPT_HEAD="${B2OPT_HEAD:-1}"
++  -e B2OPT_WARM="${B2OPT_WARM:-1}"
+ )
+ ARGS=(
+   --served-model-name qwen4-35b-a3b
+@@ -157,15 +169,17 @@ check() {  # sha256 of every model file against assets.sha256
+   while read -r sum path; do
+     case "$path" in
+       Qwen4-35B-A3B-NVFP4/*) f="$TARGET_DIR/${path#Qwen4-35B-A3B-NVFP4/}" ;;
+-      Qwen4-35B-A3B-Dflash2/*) f="$DRAFT_DIR/${path#Qwen4-35B-A3B-Dflash2/}" ;;
++      Qwen4-35B-A3B-Dflash2/*) [ "$DRAFTER" = radixark ] || continue; f="$DRAFT_DIR/${path#Qwen4-35B-A3B-Dflash2/}" ;;
++      drafter/*) [ "$DRAFTER" = trained ] || continue; f="$DRAFT_DIR/${path#drafter/}" ;;
+     esac
+     [ -f "$f" ] && [ "$(sha256sum "$f" | cut -d' ' -f1)" = "$sum" ] || { echo "✗ $path missing or different"; ok=0; }
+-  done < "$K/assets.sha256"
++  done < <(cat "$K/assets.sha256" "$K/drafter.sha256")
+   [ $ok = 1 ]
+ }
+-STAMP="$K/models/.sha256-ok-$(echo "$TARGET_DIR $DRAFT_DIR" | sha256sum | cut -c1-12)"
++STAMP="$K/models/.sha256-ok-$(cat <(echo "$DRAFTER $TARGET_DIR $DRAFT_DIR") "$K/drafter.sha256" | sha256sum | cut -c1-12)"
+ if [ ! -f "$STAMP" ]; then
+   [ -f "$TARGET_DIR/config.json" ] || { echo "· fetching $TARGET_REPO at the measured revision (44 GB, resumable)"; hf_get "$TARGET_REPO" "$TARGET_REV" "$TARGET_DIR"; }
++  [ "$DRAFTER" = radixark ] || [ -f "$DRAFT_DIR/model.safetensors" ] || { echo "✗ no trained drafter in $DRAFT_DIR (download it first: DRAFT_DIR=<folder>; or DRAFTER=radixark)"; exit 1; }
+   [ -f "$DRAFT_DIR/config.json" ] || { echo "· fetching $DRAFT_REPO at the measured revision (0.8 GB)"; hf_get "$DRAFT_REPO" "$DRAFT_REV" "$DRAFT_DIR"; }
+   echo "· checking sha256 (a few minutes)"
+   check || { echo "✗ checksum mismatch: delete the bad files and rerun"; exit 1; }
+@@ -187,6 +201,8 @@ if [ ! -f "$KB/ok" ]; then
+   kbuild pf-qsa PF_QSA_BUILD=/tmp/pfqsa python3 -I -c 'import shutil, sys; sys.path.insert(0, "/k"); import pfqsa
+ shutil.copy(pfqsa.build(), "/out/libpfqsa.so")
+ shutil.copy(pfqsa.build(units=pfqsa.UNITS_G4, deps=pfqsa.DEPS_G4, name="libpfqsa_g4.so"), "/out/libpfqsa_g4.so")'
++  kbuild ts-head nvcc -O3 -std=c++17 -shared -Xcompiler -fPIC -gencode=arch=compute_121a,code=sm_121a \
++    -o /out/libtwostage.so /k/two_stage.cu
+   touch "$KB/ok"
+ fi
+ [ -z "${PREPARE_ONLY:-}" ] || { echo "· prepared"; exit 0; }

@@ -1,0 +1,7 @@
+{
+ "P1": {"kind": "completion", "prompt": "Here is a list of forty random English nouns, separated by commas:"},
+ "P2": {"kind": "completion", "prompt": "Once upon a time, in a small village by the sea, there lived a"},
+ "P3": {"kind": "completion", "prompt": "Let me work through this carefully. First, I notice that the problem"},
+ "P4": {"kind": "completion", "prompt": "Random integers between 1 and 1000: 17, 942, 305,"},
+ "P5": {"kind": "chat", "messages": [{"role": "user", "content": "Write a short poem about autumn leaves."}]}
+}

@@ -1,0 +1,44 @@
+{
+ "b2opt": {
+  "before": {
+   "requests": 50,
+   "steps": 17035,
+   "step_weighted_ms": 23.140798356325213,
+   "phase3_fit_predicts_ms": 23.1210292886366
+  },
+  "after": {
+   "requests": 50,
+   "steps": 16622,
+   "step_weighted_ms": 23.26060642521959,
+   "phase3_fit_predicts_ms": 23.213110661716993
+  }
+ },
+ "new": {
+  "before": {
+   "requests": 50,
+   "steps": 16769,
+   "step_weighted_ms": 23.214824974655617,
+   "phase3_fit_predicts_ms": 23.168837688042775
+  },
+  "after": {
+   "requests": 50,
+   "steps": 16752,
+   "step_weighted_ms": 23.18042024832856,
+   "phase3_fit_predicts_ms": 23.148839840381658
+  }
+ },
+ "new_s2": {
+  "before": {
+   "requests": 50,
+   "steps": 16595,
+   "step_weighted_ms": 23.17355830069298,
+   "phase3_fit_predicts_ms": 23.198823949617683
+  },
+  "after": {
+   "requests": 50,
+   "steps": 17155,
+   "step_weighted_ms": 23.174164966482074,
+   "phase3_fit_predicts_ms": 23.103411187380498
+  }
+ }
+}

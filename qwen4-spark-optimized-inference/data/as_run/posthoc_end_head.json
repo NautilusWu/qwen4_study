@@ -1,0 +1,33 @@
+{
+ "rows": 250,
+ "BF16, fp32 sums (reference)": {
+  "sum_sampled": 12.224388122558594,
+  "not_offered": 0,
+  "p_not_offered": 0.0,
+  "largest_gap": 0.0
+ },
+ "new, one request (compact)": {
+  "sum_sampled": 12.224519729614258,
+  "not_offered": 14,
+  "p_not_offered": 0.0,
+  "largest_gap": 0.00012936443090438843
+ },
+ "new, other": {
+  "sum_sampled": 12.224390029907227,
+  "not_offered": 0,
+  "p_not_offered": 0.0,
+  "largest_gap": 6.854534149169922e-07
+ },
+ "B2 and B2-opt's INT8": {
+  "sum_sampled": 12.069143295288086,
+  "not_offered": 0,
+  "p_not_offered": 0.0,
+  "largest_gap": 0.0266743004322052
+ },
+ "BF16 as the official engine": {
+  "sum_sampled": 12.140315055847168,
+  "not_offered": 0,
+  "p_not_offered": 0.0,
+  "largest_gap": 0.016076266765594482
+ }
+}

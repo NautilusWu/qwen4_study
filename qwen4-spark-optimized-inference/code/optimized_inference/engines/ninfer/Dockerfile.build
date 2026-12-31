@@ -1,0 +1,10 @@
+# B1 build environment: NInfer's own apt list (src/ninfer/Dockerfile @c64a4600f) on the CUDA 13.4.3 devel base
+# (the author's Spark toolchain is CUDA 13.4; their Dockerfile base is 13.1.2 for the RTX 5090 image).
+# No libcuda stub link: we build and run with --gpus all so the real driver library is used.
+FROM nvidia/cuda:13.4.3-devel-ubuntu24.04
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+    && apt-get install --yes --no-install-recommends \
+        cmake libavcodec-dev libavformat-dev libavutil-dev libcurl4-openssl-dev libhwloc-dev \
+        libjpeg-dev libswscale-dev liburing-dev ninja-build pkg-config python3 \
+    && rm -rf /var/lib/apt/lists/*

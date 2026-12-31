@@ -1,0 +1,58 @@
+{
+ "b2": {
+  "max_tokens": 8160,
+  "prompt_tokens": 253984,
+  "completion_tokens": 8160,
+  "finish": "length",
+  "error": null,
+  "http_status": 200,
+  "gen_tok_s": 152.93869967009482,
+  "mem_after_load_gib": 17.53,
+  "startup_s": 141.2,
+  "alive_after": true,
+  "guard_fired": false,
+  "pass": true
+ },
+ "b3": {
+  "max_tokens": 8160,
+  "prompt_tokens": 253984,
+  "completion_tokens": 8160,
+  "finish": "length",
+  "error": null,
+  "http_status": 200,
+  "gen_tok_s": 180.40783791376052,
+  "mem_after_load_gib": 34.24,
+  "startup_s": 90.6,
+  "alive_after": true,
+  "guard_fired": false,
+  "pass": true
+ },
+ "b2opt": {
+  "max_tokens": 8160,
+  "prompt_tokens": 253984,
+  "completion_tokens": 8160,
+  "finish": "length",
+  "error": null,
+  "http_status": 200,
+  "gen_tok_s": 176.575519478391,
+  "mem_after_load_gib": 17.37,
+  "startup_s": 146.3,
+  "alive_after": true,
+  "guard_fired": false,
+  "pass": true
+ },
+ "new": {
+  "max_tokens": 8160,
+  "prompt_tokens": 253984,
+  "completion_tokens": 8160,
+  "finish": "length",
+  "error": null,
+  "http_status": 200,
+  "gen_tok_s": 204.08658577727445,
+  "mem_after_load_gib": 17.73,
+  "startup_s": 91.0,
+  "alive_after": true,
+  "guard_fired": false,
+  "pass": true
+ }
+}

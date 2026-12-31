@@ -1,0 +1,98 @@
+{
+ "cap new compact": {
+  "rows": 32523,
+  "rows_missing_a_top20_token": 381,
+  "probability_lost": 5.148502905016268e-06,
+  "tv_sampled": 6.915465663016966e-06,
+  "tv_worst_row": 0.062418460845947266,
+  "same_best": 1.0
+ },
+ "cap new full": {
+  "rows": 32523,
+  "rows_missing_a_top20_token": 0,
+  "probability_lost": 0.0,
+  "tv_sampled": 1.9982208372998772e-07,
+  "tv_worst_row": 2.384185791015625e-06,
+  "same_best": 1.0
+ },
+ "cap B2 INT8": {
+  "rows": 32523,
+  "rows_missing_a_top20_token": 0,
+  "probability_lost": 0.0,
+  "tv_sampled": 0.007078831137478383,
+  "tv_worst_row": 0.08061730861663818,
+  "same_best": 0.9882237185991453
+ },
+ "cap BF16": {
+  "rows": 32523,
+  "rows_missing_a_top20_token": 0,
+  "probability_lost": 0.0,
+  "tv_sampled": 0.00456108207526405,
+  "tv_worst_row": 0.05355679988861084,
+  "same_best": 0.9916366878824217
+ },
+ "ctx new compact": {
+  "rows": 49599,
+  "rows_missing_a_top20_token": 14341,
+  "probability_lost": 0.05849522693819051,
+  "tv_sampled": 0.05851607029326354,
+  "tv_worst_row": 0.898587703704834,
+  "same_best": 0.9692130889735681
+ },
+ "ctx new full": {
+  "rows": 49599,
+  "rows_missing_a_top20_token": 25,
+  "probability_lost": 1.5725416616460087e-05,
+  "tv_sampled": 1.5905436788053003e-05,
+  "tv_worst_row": 0.048199594020843506,
+  "same_best": 1.0
+ },
+ "ctx B2 INT8": {
+  "rows": 49599,
+  "rows_missing_a_top20_token": 0,
+  "probability_lost": 0.0,
+  "tv_sampled": 0.011016201854230426,
+  "tv_worst_row": 0.142547607421875,
+  "same_best": 0.9839311276437025
+ },
+ "ctx BF16": {
+  "rows": 49599,
+  "rows_missing_a_top20_token": 0,
+  "probability_lost": 0.0,
+  "tv_sampled": 0.006726786026481362,
+  "tv_worst_row": 0.1269526481628418,
+  "same_best": 0.9885078328192101
+ },
+ "det new compact": {
+  "rows": 60434,
+  "rows_missing_a_top20_token": 18225,
+  "probability_lost": 0.06099082759835812,
+  "tv_sampled": 0.06100569477398328,
+  "tv_worst_row": 0.954132080078125,
+  "same_best": 0.9697355793096601
+ },
+ "det new full": {
+  "rows": 60434,
+  "rows_missing_a_top20_token": 31,
+  "probability_lost": 1.4820724382252414e-05,
+  "tv_sampled": 1.5007155362186116e-05,
+  "tv_worst_row": 0.048651039600372314,
+  "same_best": 1.0
+ },
+ "det B2 INT8": {
+  "rows": 60434,
+  "rows_missing_a_top20_token": 0,
+  "probability_lost": 0.0,
+  "tv_sampled": 0.011270899118860958,
+  "tv_worst_row": 0.14962780475616455,
+  "same_best": 0.9855710361716914
+ },
+ "det BF16": {
+  "rows": 60434,
+  "rows_missing_a_top20_token": 0,
+  "probability_lost": 0.0,
+  "tv_sampled": 0.006883379495186892,
+  "tv_worst_row": 0.13443410396575928,
+  "same_best": 0.9894099348049111
+ }
+}

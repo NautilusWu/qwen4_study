@@ -1,0 +1,25 @@
+# R1: the author's common perf TOML (src/ninfer master docs/performance/qwen4-35b-a3b.md, "Reproduction and reports";
+# the Spark campaign ran engine c64a4600f), with two of our changes:
+#   model path = our container mount (the whole HF cache root, so the snapshot symlinks resolve);
+#   memory_headroom 1GiB -> 20GiB so MemAvailable stays above the 12 GiB guard (pre-run addendum item 2; at C=1 one
+#   request uses far less than the shared context pool, so the pool size does not limit single-stream speed).
+[model]
+path = "/hf/p4-localdirs/ninfer/qwen4_35b_a3b.ninfer"
+vision = false
+
+[engine]
+max_context = 262144
+prefill_chunk = 4096
+kv_dtype = "fp8"
+linear_state_dtype = "fp32"
+ple_placement = "auto"
+context_capacity = "auto"
+memory_headroom = "20GiB"
+cuda_graph = true
+
+[context_cache]
+prefix_reuse = false
+host_capacity = "0B"
+
+[observability]
+gpu_timing = true

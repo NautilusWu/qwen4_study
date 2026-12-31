@@ -1,0 +1,13 @@
+scores [62, 51, 57, 54, 61], two runs disagree on 26.8 items on average, beta(0.687, 0.519)
+expected score of one more run without any change: 57.0
+true change -0: mean 57.1, SD 3.95; <= 49: 2.8%, between: 9.5%, >= 53: 87.7%
+true change -3: mean 54.0, SD 3.96; <= 49: 13.0%, between: 22.5%, >= 53: 64.5%
+true change -5: mean 52.0, SD 4.02; <= 49: 26.9%, between: 28.2%, >= 53: 44.9%
+true change -8: mean 49.0, SD 3.99; <= 49: 55.3%, between: 25.8%, >= 53: 18.9%
+true change -10: mean 47.0, SD 3.99; <= 49: 73.9%, between: 17.9%, >= 53: 8.2%
+true change -12: mean 45.0, SD 4.01; <= 49: 86.9%, between: 10.2%, >= 53: 3.0%
+true change -15: mean 42.0, SD 3.96; <= 49: 97.1%, between: 2.5%, >= 53: 0.4%
+
+real	0m6.476s
+user	0m6.443s
+sys	0m0.033s

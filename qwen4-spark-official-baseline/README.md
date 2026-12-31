@@ -124,3 +124,5 @@ VRB-100 v1.0.0, as in Parts 1 and 2: the author's own set of 100 verifiable reas
 The code uses Part 1's harness and runner, and the checks use Part 1's and Part 2's data, from their folders next to this one.
 
 Code: MIT ([LICENSE](LICENSE)).
+
+**Next:** [Part 4](../qwen4-spark-optimized-inference/), what faster setups cost in accuracy.

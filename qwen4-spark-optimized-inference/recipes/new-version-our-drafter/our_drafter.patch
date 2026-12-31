@@ -1,0 +1,48 @@
+diff --git a/assets.sha256 b/assets.sha256
+index ee9aa89..0fe61a1 100644
+--- a/assets.sha256
++++ b/assets.sha256
+@@ -1,7 +1,5 @@
+ 62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f  Qwen4-35B-A3B-Dflash2/config.json
+-11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361  Qwen4-35B-A3B-Dflash2/.gitattributes
+-50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d  Qwen4-35B-A3B-Dflash2/model.safetensors
+-dce531bc72d258a325776ff616c6f74fcb790dc8a4f66a6fc18218dabb4c420a  Qwen4-35B-A3B-Dflash2/README.md
++6b3c8798cad72f1a8221a54057aa36436d8a3cb155cb66e31eb6ef3c68d3c17b  Qwen4-35B-A3B-Dflash2/model.safetensors
+ a8ef46632c62dbc4a69372d806da844df0a7add1da899a8c9d4b973666f684e7  Qwen4-35B-A3B-NVFP4/config.json
+ 8fa209ef18ac53dea0c47cf8d6f4e92c907565a4971bee413c1772e314a251fa  Qwen4-35B-A3B-NVFP4/configuration.json
+ 87779bb0f88dae1a3be428138ca02ea7d4b827fcd41005f1c24a12eac927fd32  Qwen4-35B-A3B-NVFP4/encoding_qwen4.py
+diff --git a/run.sh b/run.sh
+index c0d0627..2c26dcc 100755
+--- a/run.sh
++++ b/run.sh
+@@ -26,7 +26,7 @@ PORT="${PORT:-8000}"
+ HOST="${HOST:-127.0.0.1}"
+ NAME="${NAME:-qwen4-35b-a3b}"
+ TARGET_DIR="${TARGET_DIR:-$K/models/Qwen4-35B-A3B-NVFP4}"
+-DRAFT_DIR="${DRAFT_DIR:-$K/models/Qwen4-35B-A3B-Dflash2}"
++DRAFT_DIR="${DRAFT_DIR:-$K/models/drafter-long-reasoning}"      # the drafter trained further (not RadixArk's)
+ WEIGHTS_DIR="${WEIGHTS_DIR:-$K/models/spark-weights}"
+ GPU_UTIL="${GPU_UTIL:-0.80}"
+ CPUSET="${CPUSET:-5-9,15-19}"      # the GB10's ten Cortex-X925 cores; the other ten are slower A725 cores
+@@ -42,9 +42,9 @@ ENVS=(
+   -e MBX_DEPTH_DEMOTE=0,0
+   -e 'MBX_DEPTH_CEIL=[4 -> 7, 8 -> 7]'
+   -e VP_COPY_MIN=5
+-  -e VP_CUT_TAU=0.09,4:0.15
+-  -e MBX_DFLASH_DRAFT_SCALE=1.15
+-  -e VP_DRAFT_PAIR=0.85
++  -e VP_CUT_TAU=0.12,4:0.15
++  -e MBX_DFLASH_DRAFT_SCALE=1
++  -e VP_DRAFT_PAIR=0.7
+   -e VP_DRAFT_TOP_P=0.92
+   -e MBX_DEPTH_SYNCFREE=1
+   -e MBX_DFLASH_DRAFT_HEAD=nvfp4
+@@ -181,7 +181,7 @@ check() {  # sha256 of every model file against assets.sha256
+ STAMP="$K/models/.sha256-ok-$({ echo "$TARGET_DIR $DRAFT_DIR $WEIGHTS_DIR"; cat "$K/assets.sha256"; } | sha256sum | cut -c1-12)"
+ if [ ! -f "$STAMP" ]; then
+   [ -f "$TARGET_DIR/config.json" ] || { echo "· fetching $TARGET_REPO at the measured revision (47 GB, resumable)"; hf_get "$TARGET_REPO" "$TARGET_REV" "$TARGET_DIR"; }
+-  [ -f "$DRAFT_DIR/config.json" ] || { echo "· fetching $DRAFT_REPO at the measured revision (0.8 GB)"; hf_get "$DRAFT_REPO" "$DRAFT_REV" "$DRAFT_DIR"; }
++  [ -f "$DRAFT_DIR/model.safetensors" ] || { echo "✗ no trained drafter in $DRAFT_DIR: download it first, or set DRAFT_DIR=<folder>"; exit 1; }
+   mkdir -p "$WEIGHTS_DIR"
+   while read -r _ path; do
+     case "$path" in spark-weights/*) ;; *) continue ;; esac
