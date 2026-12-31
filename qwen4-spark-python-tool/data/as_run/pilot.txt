@@ -1,0 +1,40 @@
+--- all 40
+B2       23/40  tokens 2,565,858  per correct   111,559  hours  5.51  min per correct  14.38  median s  377.0  filled 0
+B2-opt   26/40  tokens 2,877,626  per correct   110,678  hours  5.12  min per correct  11.81  median s  373.6  filled 0
+new      22/40  tokens 3,222,960  per correct   146,498  hours  4.48  min per correct  12.23  median s  289.5  filled 4
+new_s2   19/40  tokens 3,217,905  per correct   169,363  hours  4.53  min per correct  14.31  median s  330.3  filled 2
+tool     35/40  tokens   818,520  per correct    23,386  hours  1.47  min per correct   2.52  median s   40.8  filled 1
+reference (mean of B2 and B2-opt): 24.5 correct, 111,092 tokens per correct;  pooled 111,092
+RULE: correct 35 >= 25: True;  tokens per correct 23,386, saving 4.75x >= 1.3: True
+--- 19 problems the drafter was not trained on
+B2        9/19  tokens 1,212,772  per correct   134,752  hours  2.57  min per correct  17.12  median s  296.3  filled 0
+B2-opt   12/19  tokens 1,460,171  per correct   121,681  hours  2.51  min per correct  12.56  median s  319.5  filled 0
+new       9/19  tokens 1,642,922  per correct   182,547  hours  2.17  min per correct  14.44  median s  337.7  filled 2
+new_s2   10/19  tokens 1,641,258  per correct   164,126  hours  2.27  min per correct  13.62  median s  328.6  filled 1
+tool     17/19  tokens   137,234  per correct     8,073  hours  0.29  min per correct   1.02  median s   26.9  filled 0
+   time per correct against B2: 16.86x;  time in total 8.92x
+   time per correct against B2-opt: 12.36x;  time in total 8.73x
+   time per correct against new: 14.21x;  time in total 7.52x
+   time per correct against new_s2: 13.41x;  time in total 7.89x
+--- paired
+B2       only tool 15, only B2 3 ['P007', 'P029', 'P034']  McNemar p 0.00754
+B2-opt   only tool 12, only B2-opt 3 ['P007', 'P029', 'P034']  McNemar p 0.03516
+new      only tool 14, only new 1 ['P007']  McNemar p 0.00098
+new_s2   only tool 17, only new_s2 1 ['P007']  McNemar p 0.00014
+solved by all four runs without a tool: 14 with the tool 13
+solved by none of the four: 10 with the tool 8
+bootstrap over problems: tokens per correct saved 4.75x (2.21-14.40);  accuracy +26.2 points (+10.0 to +42.5)
+--- by category (tool | B2 | B2-opt | new | new_s2)
+algorithm            n 8   7 | 4 | 6 | 5 | 6   tokens 98,145 against 533,932
+error_insufficiency  n 8   8 | 8 | 8 | 8 | 7   tokens 27,923 against 66,159
+logic                n 8   8 | 4 | 3 | 4 | 4   tokens 29,296 against 695,789
+math                 n 8   7 | 5 | 6 | 4 | 1   tokens 54,997 against 436,046
+novel_rules          n 8   5 | 2 | 3 | 1 | 1   tokens 608,159 against 989,814
+--- where the time goes with the tool
+gen_s     4835.6 s   91.4%
+tool_s     416.4 s    7.9%
+wait_s      38.2 s    0.7%
+wall 5290 s = 1.47 h; calls 211, median 2.0, no call ['P007']; failed calls 25; more than 120 s of tools ['P019', 'P033']
+longest four: [('P033', 1604, 221305, 'correct', 'stop'), ('P034', 1357, 260661, 'invalid', 'length'), ('P035', 316, 55768, 'wrong', 'stop'), ('P005', 231, 32890, 'correct', 'stop')] share of time 66%
+not correct: [('P007', 'invalid', 881, 'stop', 0, {'B2': 'correct', 'B2-opt': 'correct', 'new': 'correct', 'new_s2': 'correct'}), ('P029', 'wrong', 15631, 'stop', 2, {'B2': 'correct', 'B2-opt': 'correct', 'new': 'wrong', 'new_s2': 'wrong'}), ('P034', 'invalid', 260661, 'length', 1, {'B2': 'correct', 'B2-opt': 'correct', 'new': 'wrong', 'new_s2': 'wrong'}), ('P035', 'wrong', 55768, 'stop', 9, {'B2': 'wrong', 'B2-opt': 'wrong', 'new': 'wrong', 'new_s2': 'wrong'}), ('P036', 'wrong', 22981, 'stop', 7, {'B2': 'wrong', 'B2-opt': 'wrong', 'new': 'wrong', 'new_s2': 'wrong'})]
+turns 251; prompt tokens of later turns 11,023,854, cached 10,906,240 (98.9%)

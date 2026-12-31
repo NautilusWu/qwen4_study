@@ -1,0 +1,9 @@
+usual problem, B2-opt / new: whole time 1.30 (1.11-1.53) writing only 1.42 (1.23-1.63) tokens 1.19 (1.05-1.36) tok/s new / B2-opt 1.19 (1.16-1.21)
+without the 5 problems with a minute or more of scripts in either run 1.42 (1.24-1.63)
+without the tool, usual problem, tokens: B2 / new1 0.91 (0.76-1.07) B2-opt / new1 0.88 (0.75-1.02) B2 / new2 0.84 (0.70-0.98) B2-opt / new2 0.81 (0.69-0.95)
+public 40 with the tool, tokens on the usual problem: B2-opt / new 1.16 (0.86-1.53)  private 1.20 (1.04-1.40)
+correct over three runs each: newer weights [55, 55, 92] older [54, 61, 96] difference per 100 -3.0 (-8.3 to +2.3)
+official, 79 problems, without / with the tool: time per correct 11.01 (7.17-17.44) | new with the tool against official without 42.00 (27.77-65.56) | new against official, both with 3.82 (2.90-4.96)
+B2-opt whole time of the 79: 100 min, the five longest 25% slower than 5 min 2 mean 76 s
+new whole time of the 79: 75 min, the five longest 24% slower than 5 min 1 mean 57 s
+fp8 whole time of the 79: 283 min, the five longest 29% slower than 5 min 17 mean 215 s

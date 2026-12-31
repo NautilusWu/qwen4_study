@@ -1,0 +1,514 @@
+{
+ "with_the_tool": {
+  "official": {
+   "correct": 90,
+   "wilson": [
+    83,
+    94
+   ],
+   "private_60": 56,
+   "public_40": 34,
+   "correct_of_79": 72,
+   "tokens_per_correct": 13957,
+   "tokens_per_correct_79": 11316,
+   "no_answer": 0,
+   "hours_79": 4.71,
+   "minutes_per_correct_79": 3.93,
+   "median_s_79": 133,
+   "longest_min_79": 31.4,
+   "tok_s_79": 49.3
+  },
+  "b2opt": {
+   "correct": 96,
+   "wilson": [
+    90,
+    98
+   ],
+   "private_60": 59,
+   "public_40": 37,
+   "correct_of_79": 77,
+   "tokens_per_correct": 14455,
+   "tokens_per_correct_79": 11077,
+   "no_answer": 0,
+   "hours_79": 1.67,
+   "minutes_per_correct_79": 1.3,
+   "median_s_79": 50,
+   "longest_min_79": 8.1,
+   "tok_s_79": 148.2
+  },
+  "new": {
+   "correct": 92,
+   "wilson": [
+    85,
+    96
+   ],
+   "private_60": 57,
+   "public_40": 35,
+   "correct_of_79": 73,
+   "tokens_per_correct": 12663,
+   "tokens_per_correct_79": 9472,
+   "no_answer": 0,
+   "hours_79": 1.25,
+   "minutes_per_correct_79": 1.03,
+   "median_s_79": 36,
+   "longest_min_79": 6.2,
+   "tok_s_79": 178.5
+  }
+ },
+ "without": {
+  "official/part3": {
+   "correct": 62,
+   "wilson": [
+    52,
+    71
+   ],
+   "private_60": 36,
+   "public_40": 26,
+   "correct_of_79": 48,
+   "tokens_per_correct": 97120,
+   "tokens_per_correct_79": 92627,
+   "no_answer": 3
+  },
+  "official/part4": {
+   "correct": 51,
+   "wilson": [
+    41,
+    61
+   ],
+   "private_60": 30,
+   "public_40": 21,
+   "correct_of_79": 40,
+   "tokens_per_correct": 134182,
+   "tokens_per_correct_79": 129394,
+   "no_answer": 5,
+   "hours_79": 28.82,
+   "minutes_per_correct_79": 43.24,
+   "median_s_79": 1150,
+   "longest_min_79": 74.4,
+   "tok_s_79": 49.9
+  },
+  "b2opt/dec11": {
+   "correct": 54,
+   "wilson": [
+    44,
+    63
+   ],
+   "private_60": 31,
+   "public_40": 23,
+   "correct_of_79": 40,
+   "tokens_per_correct": 120683,
+   "tokens_per_correct_79": 129095,
+   "no_answer": 2
+  },
+  "b2opt/b2opt": {
+   "correct": 61,
+   "wilson": [
+    51,
+    70
+   ],
+   "private_60": 35,
+   "public_40": 26,
+   "correct_of_79": 47,
+   "tokens_per_correct": 104072,
+   "tokens_per_correct_79": 104913,
+   "no_answer": 1,
+   "hours_79": 9.02,
+   "minutes_per_correct_79": 11.51,
+   "median_s_79": 320,
+   "longest_min_79": 21.5,
+   "tok_s_79": 151.9
+  },
+  "new/run1": {
+   "correct": 55,
+   "wilson": [
+    45,
+    64
+   ],
+   "private_60": 33,
+   "public_40": 22,
+   "correct_of_79": 42,
+   "tokens_per_correct": 135781,
+   "tokens_per_correct_79": 140188,
+   "no_answer": 9,
+   "hours_79": 8.37,
+   "minutes_per_correct_79": 11.95,
+   "median_s_79": 286,
+   "longest_min_79": 22.0,
+   "tok_s_79": 195.6
+  },
+  "new/run2": {
+   "correct": 55,
+   "wilson": [
+    45,
+    64
+   ],
+   "private_60": 36,
+   "public_40": 19,
+   "correct_of_79": 46,
+   "tokens_per_correct": 142461,
+   "tokens_per_correct_79": 136058,
+   "no_answer": 6,
+   "hours_79": 8.65,
+   "minutes_per_correct_79": 11.29,
+   "median_s_79": 329,
+   "longest_min_79": 21.6,
+   "tok_s_79": 200.9
+  },
+  "new/both runs": {
+   "minutes_per_correct_79": 11.6
+  },
+  "official/answers of both runs": {
+   "minutes_per_correct_79": 36.5,
+   "correct_of_158": 88
+  },
+  "b2opt/answers of both runs": {
+   "minutes_per_correct_79": 12.7,
+   "correct_of_158": 87
+  }
+ },
+ "times_less_time_per_correct_79": {
+  "tool on the official setup": [
+   11.01,
+   7.17,
+   17.44
+  ],
+  "tool on B2-opt": [
+   8.86,
+   6.29,
+   12.82
+  ],
+  "tool on the Dec 22 setup": [
+   11.27,
+   7.68,
+   16.64
+  ],
+  "B2-opt against official, without the tool": [
+   3.76,
+   3.01,
+   4.85
+  ],
+  "B2-opt against official, with it": [
+   3.02,
+   2.54,
+   3.57
+  ],
+  "Dec 22 setup against official, without the tool": [
+   3.73,
+   3.05,
+   4.72
+  ],
+  "Dec 22 setup against official, with it": [
+   3.82,
+   2.9,
+   4.96
+  ],
+  "B2-opt with the tool against official without": [
+   33.29,
+   22.7,
+   50.92
+  ],
+  "the same, answers of both official runs": [
+   28.13,
+   20.32,
+   40.29
+  ],
+  "Dec 22 setup with the tool against official without": [
+   42.0,
+   27.77,
+   65.56
+  ],
+  "the same for the Dec 22 setup, answers of both official runs": [
+   35.49,
+   25.13,
+   51.2
+  ],
+  "tool on the official setup, answers of both official runs": [
+   9.3,
+   6.4,
+   13.72
+  ],
+  "tool on B2-opt, answers of both runs": [
+   9.8,
+   7.01,
+   14.09
+  ],
+  "gain of the tool, official over B2-opt (1 = the two gains multiply)": [
+   1.24,
+   0.95,
+   1.68
+  ]
+ },
+ "points_79": {
+  "official": [
+   35.4,
+   25.3,
+   45.6
+  ],
+  "b2opt": [
+   42.4,
+   32.3,
+   52.5
+  ],
+  "new": [
+   36.7,
+   26.6,
+   47.5
+  ]
+ },
+ "points_100": {
+  "official": [
+   33.5,
+   24.5,
+   42.0
+  ],
+  "b2opt": [
+   38.5,
+   29.5,
+   47.0
+  ],
+  "new": [
+   37.0,
+   28.0,
+   46.5
+  ]
+ },
+ "never solved without the tool in six runs": {
+  "problems": 21,
+  "solved_with_it": {
+   "official": 16,
+   "b2opt": 19,
+   "new": 18
+  },
+  "by_category": {
+   "algorithm": 2,
+   "error_insufficiency": 0,
+   "logic": 5,
+   "math": 2,
+   "novel_rules": 12
+  },
+  "one run against the other five: solved, of the problems the five missed": [
+   [
+    3,
+    24
+   ],
+   [
+    0,
+    21
+   ],
+   [
+    1,
+    22
+   ],
+   [
+    0,
+    21
+   ],
+   [
+    0,
+    21
+   ],
+   [
+    0,
+    21
+   ]
+  ]
+ },
+ "solved in all six runs without the tool": {
+  "problems": 24,
+  "solved_with_it": {
+   "official": 23,
+   "b2opt": 24,
+   "new": 24
+  }
+ },
+ "wrong with the tool": {
+  "official": [
+   "VRB-D017",
+   "VRB-D019",
+   "VRB-H026",
+   "VRB-H039",
+   "VRB-P006",
+   "VRB-P029",
+   "VRB-P030",
+   "VRB-P034",
+   "VRB-P035",
+   "VRB-P036"
+  ],
+  "b2opt": [
+   "VRB-D017",
+   "VRB-P017",
+   "VRB-P030",
+   "VRB-P035"
+  ],
+  "new": [
+   "VRB-D009",
+   "VRB-D017",
+   "VRB-D019",
+   "VRB-P030",
+   "VRB-P032",
+   "VRB-P033",
+   "VRB-P035",
+   "VRB-P036"
+  ]
+ },
+ "by_category_of_20": {
+  "algorithm": {
+   "official with": 19,
+   "b2opt with": 20,
+   "new with": 20,
+   "official/part3": 13,
+   "official/part4": 12,
+   "b2opt/dec11": 13,
+   "b2opt/b2opt": 16,
+   "new/run1": 13,
+   "new/run2": 16
+  },
+  "error_insufficiency": {
+   "official with": 20,
+   "b2opt with": 20,
+   "new with": 20,
+   "official/part3": 18,
+   "official/part4": 16,
+   "b2opt/dec11": 16,
+   "b2opt/b2opt": 19,
+   "new/run1": 18,
+   "new/run2": 17
+  },
+  "logic": {
+   "official with": 20,
+   "b2opt with": 19,
+   "new with": 19,
+   "official/part3": 13,
+   "official/part4": 8,
+   "b2opt/dec11": 9,
+   "b2opt/b2opt": 10,
+   "new/run1": 11,
+   "new/run2": 11
+  },
+  "math": {
+   "official with": 17,
+   "b2opt with": 19,
+   "new with": 18,
+   "official/part3": 12,
+   "official/part4": 11,
+   "b2opt/dec11": 13,
+   "b2opt/b2opt": 12,
+   "new/run1": 10,
+   "new/run2": 7
+  },
+  "novel_rules": {
+   "official with": 14,
+   "b2opt with": 18,
+   "new with": 15,
+   "official/part3": 6,
+   "official/part4": 4,
+   "b2opt/dec11": 3,
+   "b2opt/b2opt": 4,
+   "new/run1": 3,
+   "new/run2": 4
+  }
+ },
+ "use": {
+  "official": {
+   "calls": 451,
+   "median_calls": 3.0,
+   "most_calls": 51,
+   "problems_without_a_call": 0,
+   "share_of_time_79": {
+    "writing": 0.973,
+    "scripts": 0.016,
+    "waiting for the first token": 0.011
+   },
+   "tokens_before_the_first_script_median": 1834,
+   "share_of_tokens_in_the_first_round": 0.29,
+   "prompt_tokens_of_later_rounds_from_the_cache": "the server reuses them but does not report how many",
+   "first_token_s_median_at_prompts_above_60000": 0.45,
+   "largest_context": 200047,
+   "five_longest_share_of_time_79": 0.29
+  },
+  "b2opt": {
+   "calls": 450,
+   "median_calls": 3.0,
+   "most_calls": 34,
+   "problems_without_a_call": 0,
+   "share_of_time_79": {
+    "writing": 0.959,
+    "scripts": 0.031,
+    "waiting for the first token": 0.01
+   },
+   "tokens_before_the_first_script_median": 1714,
+   "share_of_tokens_in_the_first_round": 0.21,
+   "prompt_tokens_of_later_rounds_from_the_cache": 0.967,
+   "first_token_s_median_at_prompts_above_60000": 0.14,
+   "largest_context": 198555,
+   "five_longest_share_of_time_79": 0.25
+  },
+  "new": {
+   "calls": 462,
+   "median_calls": 3.0,
+   "most_calls": 58,
+   "problems_without_a_call": 0,
+   "share_of_time_79": {
+    "writing": 0.859,
+    "scripts": 0.127,
+    "waiting for the first token": 0.014
+   },
+   "tokens_before_the_first_script_median": 1855,
+   "share_of_tokens_in_the_first_round": 0.24,
+   "prompt_tokens_of_later_rounds_from_the_cache": 0.969,
+   "first_token_s_median_at_prompts_above_60000": 0.11,
+   "largest_context": 209491,
+   "five_longest_share_of_time_79": 0.24
+  }
+ },
+ "96 harder maths problems (plan D)": {
+  "without": {
+   "correct": 4,
+   "correct by edition": {
+    "1026": "2/47",
+    "1126": "2/49"
+   },
+   "final_answer": 92,
+   "window_filled": 4,
+   "ends_in_a_loop": 1,
+   "output_tokens": 10760993,
+   "scripts": 0,
+   "scripts_failed": 0
+  },
+  "with": {
+   "correct": 8,
+   "correct by edition": {
+    "1026": "5/47",
+    "1126": "3/49"
+   },
+   "final_answer": 76,
+   "window_filled": 19,
+   "ends_in_a_loop": 15,
+   "output_tokens": 12815679,
+   "scripts": 1866,
+   "scripts_failed": 420
+  },
+  "problems with a script": 63,
+  "loops without any script": 6,
+  "correct": {
+   "only with": 6,
+   "only without": 2,
+   "p": 0.2891,
+   "difference": [
+    -1,
+    4,
+    10
+   ]
+  },
+  "window filled (looked at after the run)": {
+   "only with": 18,
+   "only without": 3,
+   "p": 0.0015
+  },
+  "ends in a loop (looked at after the run)": {
+   "only with": 15,
+   "only without": 1,
+   "p": 0.0005
+  }
+ }
+}

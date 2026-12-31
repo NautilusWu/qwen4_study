@@ -1,0 +1,455 @@
+{
+ "b2opt": {
+  "scripts": 450,
+  "failed": 37,
+  "failed_by_kind": {
+   "TypeError": 9,
+   "SyntaxError": 8,
+   "ValueError": 7,
+   "IndexError": 4,
+   "KeyError": 2,
+   "NameError": 2,
+   "stopped at 120 s": 2,
+   "AttributeError": 2,
+   "UnboundLocalError": 1
+  },
+  "problems_with_a_failed_script": [
+   "VRB-D013",
+   "VRB-D019",
+   "VRB-H002",
+   "VRB-H003",
+   "VRB-H005",
+   "VRB-H016",
+   "VRB-H018",
+   "VRB-H019",
+   "VRB-H020",
+   "VRB-H022",
+   "VRB-H024",
+   "VRB-H030",
+   "VRB-H031",
+   "VRB-H035",
+   "VRB-H039",
+   "VRB-P001",
+   "VRB-P006",
+   "VRB-P014",
+   "VRB-P019",
+   "VRB-P021",
+   "VRB-P023",
+   "VRB-P031",
+   "VRB-P033",
+   "VRB-P034",
+   "VRB-P035",
+   "VRB-P036",
+   "VRB-P039",
+   "VRB-P040"
+  ],
+  "lines_per_script": {
+   "median": 38.0,
+   "p90": 77
+  },
+  "importing": {
+   "itertools": 233,
+   "collections": 150,
+   "functools": 57,
+   "fractions": 23,
+   "numpy": 23,
+   "math": 20,
+   "json": 18,
+   "sympy": 12,
+   "sys": 11,
+   "random": 4,
+   "time": 4,
+   "heapq": 2
+  },
+  "by_category": {
+   "algorithm": {
+    "scripts": 75,
+    "itertools": 36,
+    "collections": 25,
+    "functools": 16
+   },
+   "error_insufficiency": {
+    "scripts": 37,
+    "itertools": 28,
+    "collections": 8,
+    "fractions": 4,
+    "functools": 1
+   },
+   "logic": {
+    "scripts": 105,
+    "itertools": 82,
+    "collections": 17,
+    "functools": 13
+   },
+   "math": {
+    "scripts": 86,
+    "itertools": 51,
+    "collections": 37,
+    "functools": 17,
+    "fractions": 12,
+    "numpy": 4,
+    "sympy": 1
+   },
+   "novel_rules": {
+    "scripts": 147,
+    "itertools": 36,
+    "collections": 63,
+    "sympy": 11,
+    "functools": 10,
+    "fractions": 7,
+    "numpy": 19
+   }
+  },
+  "patterns": {
+   "opens a file": 0,
+   "os, subprocess, shutil, glob, pathlib": 0,
+   "network modules": 0
+  },
+  "answers_with_a_second_end_of_thinking_tag": [],
+  "answers_without_a_FINAL_line": []
+ },
+ "new": {
+  "scripts": 462,
+  "failed": 73,
+  "failed_by_kind": {
+   "TypeError": 17,
+   "SyntaxError": 12,
+   "IndexError": 8,
+   "AttributeError": 7,
+   "call could not be read": 6,
+   "KeyError": 5,
+   "ValueError": 5,
+   "AssertionError": 5,
+   "NameError": 4,
+   "stopped at 120 s": 2,
+   "IndentationError": 1,
+   "unknown tool": 1
+  },
+  "problems_with_a_failed_script": [
+   "VRB-D002",
+   "VRB-D003",
+   "VRB-D006",
+   "VRB-D013",
+   "VRB-D016",
+   "VRB-D017",
+   "VRB-D019",
+   "VRB-H001",
+   "VRB-H002",
+   "VRB-H009",
+   "VRB-H010",
+   "VRB-H015",
+   "VRB-H017",
+   "VRB-H018",
+   "VRB-H020",
+   "VRB-H021",
+   "VRB-H022",
+   "VRB-H026",
+   "VRB-H029",
+   "VRB-H030",
+   "VRB-H032",
+   "VRB-H033",
+   "VRB-H036",
+   "VRB-H037",
+   "VRB-H038",
+   "VRB-H039",
+   "VRB-P001",
+   "VRB-P002",
+   "VRB-P005",
+   "VRB-P010",
+   "VRB-P012",
+   "VRB-P014",
+   "VRB-P016",
+   "VRB-P017",
+   "VRB-P020",
+   "VRB-P021",
+   "VRB-P022",
+   "VRB-P025",
+   "VRB-P027",
+   "VRB-P030",
+   "VRB-P031",
+   "VRB-P033",
+   "VRB-P035",
+   "VRB-P038"
+  ],
+  "lines_per_script": {
+   "median": 39.0,
+   "p90": 84
+  },
+  "importing": {
+   "itertools": 210,
+   "collections": 152,
+   "functools": 55,
+   "fractions": 25,
+   "math": 24,
+   "sys": 22,
+   "json": 15,
+   "sympy": 14,
+   "numpy": 7,
+   "time": 7,
+   "networkx": 4,
+   "random": 4
+  },
+  "by_category": {
+   "algorithm": {
+    "scripts": 91,
+    "itertools": 37,
+    "collections": 19,
+    "functools": 28
+   },
+   "error_insufficiency": {
+    "scripts": 48,
+    "itertools": 34,
+    "collections": 7,
+    "fractions": 7
+   },
+   "logic": {
+    "scripts": 83,
+    "itertools": 44,
+    "collections": 15,
+    "numpy": 1,
+    "functools": 10,
+    "networkx": 3
+   },
+   "math": {
+    "scripts": 85,
+    "fractions": 9,
+    "itertools": 53,
+    "collections": 31,
+    "functools": 8,
+    "numpy": 4,
+    "sympy": 9,
+    "networkx": 1
+   },
+   "novel_rules": {
+    "scripts": 149,
+    "itertools": 42,
+    "collections": 80,
+    "numpy": 2,
+    "functools": 9,
+    "fractions": 9,
+    "sympy": 5
+   }
+  },
+  "patterns": {
+   "opens a file": 0,
+   "os, subprocess, shutil, glob, pathlib": 0,
+   "network modules": 0
+  },
+  "answers_with_a_second_end_of_thinking_tag": [
+   "VRB-D017"
+  ],
+  "answers_without_a_FINAL_line": []
+ },
+ "official": {
+  "scripts": 451,
+  "failed": 50,
+  "failed_by_kind": {
+   "IndexError": 10,
+   "TypeError": 10,
+   "SyntaxError": 8,
+   "KeyError": 5,
+   "NameError": 5,
+   "AttributeError": 3,
+   "call could not be read": 2,
+   "ValueError": 1,
+   "RecursionError": 1,
+   "stopped at 120 s": 1,
+   "ImportError": 1,
+   "UnboundLocalError": 1,
+   "other": 1,
+   "RuntimeError": 1
+  },
+  "problems_with_a_failed_script": [
+   "VRB-D001",
+   "VRB-D003",
+   "VRB-D012",
+   "VRB-D014",
+   "VRB-D017",
+   "VRB-H002",
+   "VRB-H011",
+   "VRB-H017",
+   "VRB-H019",
+   "VRB-H020",
+   "VRB-H021",
+   "VRB-H024",
+   "VRB-H025",
+   "VRB-H030",
+   "VRB-H032",
+   "VRB-H033",
+   "VRB-H037",
+   "VRB-H039",
+   "VRB-H040",
+   "VRB-P002",
+   "VRB-P003",
+   "VRB-P019",
+   "VRB-P020",
+   "VRB-P023",
+   "VRB-P025",
+   "VRB-P034",
+   "VRB-P035",
+   "VRB-P039"
+  ],
+  "lines_per_script": {
+   "median": 41,
+   "p90": 87
+  },
+  "importing": {
+   "itertools": 227,
+   "collections": 118,
+   "functools": 52,
+   "sys": 25,
+   "fractions": 22,
+   "json": 19,
+   "math": 16,
+   "sympy": 13,
+   "numpy": 5,
+   "networkx": 4,
+   "random": 3,
+   "traceback": 2
+  },
+  "by_category": {
+   "algorithm": {
+    "scripts": 84,
+    "itertools": 36,
+    "collections": 19,
+    "networkx": 1,
+    "functools": 14
+   },
+   "error_insufficiency": {
+    "scripts": 47,
+    "itertools": 34,
+    "collections": 12,
+    "functools": 3,
+    "fractions": 9,
+    "networkx": 1
+   },
+   "logic": {
+    "scripts": 80,
+    "itertools": 57,
+    "collections": 9,
+    "functools": 9,
+    "networkx": 2
+   },
+   "math": {
+    "scripts": 88,
+    "itertools": 72,
+    "functools": 7,
+    "collections": 35,
+    "numpy": 2,
+    "fractions": 9,
+    "sympy": 7
+   },
+   "novel_rules": {
+    "scripts": 150,
+    "itertools": 28,
+    "functools": 19,
+    "collections": 43,
+    "numpy": 3,
+    "sympy": 6,
+    "fractions": 4
+   }
+  },
+  "patterns": {
+   "opens a file": 1,
+   "os, subprocess, shutil, glob, pathlib": 0,
+   "network modules": 0
+  },
+  "answers_with_a_second_end_of_thinking_tag": [
+   "VRB-P006"
+  ],
+  "answers_without_a_FINAL_line": [
+   "VRB-H039"
+  ]
+ },
+ "pilot": {
+  "scripts": 211,
+  "failed": 25,
+  "failed_by_kind": {
+   "TypeError": 12,
+   "IndexError": 5,
+   "stopped at 120 s": 3,
+   "SyntaxError": 2,
+   "KeyError": 2,
+   "RecursionError": 1
+  },
+  "problems_with_a_failed_script": [
+   "VRB-P001",
+   "VRB-P002",
+   "VRB-P010",
+   "VRB-P014",
+   "VRB-P019",
+   "VRB-P020",
+   "VRB-P021",
+   "VRB-P023",
+   "VRB-P026",
+   "VRB-P033",
+   "VRB-P040"
+  ],
+  "lines_per_script": {
+   "median": 45,
+   "p90": 96
+  },
+  "importing": {
+   "collections": 97,
+   "itertools": 72,
+   "functools": 19,
+   "math": 14,
+   "numpy": 14,
+   "fractions": 7,
+   "copy": 5,
+   "json": 5,
+   "sys": 3,
+   "random": 2,
+   "sympy": 2,
+   "time": 1
+  },
+  "by_category": {
+   "algorithm": {
+    "scripts": 36,
+    "itertools": 22,
+    "numpy": 1,
+    "collections": 4,
+    "functools": 3,
+    "networkx": 1
+   },
+   "error_insufficiency": {
+    "scripts": 11,
+    "itertools": 10,
+    "collections": 3
+   },
+   "logic": {
+    "scripts": 26,
+    "itertools": 16,
+    "collections": 3,
+    "functools": 5
+   },
+   "math": {
+    "scripts": 28,
+    "itertools": 17,
+    "collections": 7,
+    "functools": 5,
+    "fractions": 7,
+    "numpy": 1,
+    "sympy": 1
+   },
+   "novel_rules": {
+    "scripts": 110,
+    "collections": 80,
+    "itertools": 7,
+    "numpy": 12,
+    "sympy": 1,
+    "functools": 6
+   }
+  },
+  "patterns": {
+   "opens a file": 0,
+   "os, subprocess, shutil, glob, pathlib": 0,
+   "network modules": 0
+  },
+  "answers_with_a_second_end_of_thinking_tag": [],
+  "answers_without_a_FINAL_line": [
+   "VRB-P007",
+   "VRB-P034"
+  ]
+ }
+}

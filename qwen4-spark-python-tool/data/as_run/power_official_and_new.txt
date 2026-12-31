@@ -1,0 +1,15 @@
+one problem, B2-opt twice: the time differs by a factor of 2.09 (one standard deviation, 40 problems)
+   new version truly 1.00x faster on the usual problem: confirmed in 2% of runs
+   new version truly 1.10x faster on the usual problem: confirmed in 20% of runs
+   new version truly 1.20x faster on the usual problem: confirmed in 59% of runs
+   new version truly 1.25x faster on the usual problem: confirmed in 76% of runs
+   new version truly 1.30x faster on the usual problem: confirmed in 88% of runs
+   new version truly 1.50x faster on the usual problem: confirmed in 100% of runs
+correct >= 92: true 98% -> 100%, true 96% -> 98%, true 94% -> 85%, true 92% -> 59%, true 90% -> 32%, true 88% -> 14%, true 85% -> 3%, true 80% -> 0%
+at most 3 without an answer: true 0.0% -> 100%, true 1.0% -> 98%, true 1.5% -> 94%, true 3.0% -> 65%, true 5.0% -> 26%, true 7.5% -> 5%, true 10.0% -> 1%
+   official FP8, true gain of the tool 0 points: confirmed in 2% of runs
+   official FP8, true gain of the tool 5 points: confirmed in 17% of runs
+   official FP8, true gain of the tool 10 points: confirmed in 48% of runs
+   official FP8, true gain of the tool 15 points: confirmed in 81% of runs
+   official FP8, true gain of the tool 20 points: confirmed in 97% of runs
+   official FP8, true gain of the tool 30 points: confirmed in 100% of runs

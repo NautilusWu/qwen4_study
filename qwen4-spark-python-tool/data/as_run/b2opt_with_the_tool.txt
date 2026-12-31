@@ -1,0 +1,16 @@
+all 100: tool 96, B2 54, B2-opt 61;  difference +38.5 points (+29.5 to +47.0);  tokens per correct saved 7.74x (5.14-12.05)
+public 40: tool 37, B2 23, B2-opt 26;  difference +31.2 points (+17.5 to +45.0);  tokens per correct saved 5.54x (2.92-13.00)
+private 60: tool 59, B2 31, B2-opt 35;  difference +43.3 points (+32.5 to +54.2);  tokens per correct saved 10.27x (7.11-15.22)
+time, 79 problems the drafter was not trained on: tool 77 right in 1.67 h = 1.30 min per correct, median 50 s; B2-opt 47 right in 9.02 h = 11.51, median 320 s;  8.86x (6.29-12.82)
+RULE 1 (more correct): confirmed
+RULE 2 (less time per correct): confirmed
+only the tool 43, only B2 1, McNemar p 0.00000
+only the tool 36, only B2-opt 1, McNemar p 0.00000
+ended without an answer (window full, or the limit of 200 rounds): 0 against 2 and 1
+shares of the time (same problems): writing 95.9%, scripts 3.1%, waiting for the first token 1.0%
+calls 450 median 3.0 without a call 0 scripts that failed 37 calls read again 1 server failures []
+   algorithm            n 20  tool 20  B2 13  B2-opt 16   tokens 0.21 of those without
+   error_insufficiency  n 20  tool 20  B2 16  B2-opt 19   tokens 0.70 of those without
+   logic                n 20  tool 19  B2  9  B2-opt 10   tokens 0.13 of those without
+   math                 n 20  tool 19  B2 13  B2-opt 12   tokens 0.10 of those without
+   novel_rules          n 20  tool 18  B2  3  B2-opt  4   tokens 0.32 of those without

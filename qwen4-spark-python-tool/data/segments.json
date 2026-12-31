@@ -1,0 +1,116 @@
+{
+ "b2opt": [
+  {
+   "segment": "Q1",
+   "ready_after_s": 171.5,
+   "mem_after_load_gib": 17.34,
+   "lowest_mem_gib": 15.54,
+   "highest_temp_c": 75.0,
+   "median_mhz": 2411.0,
+   "no_route_out": true
+  },
+  {
+   "segment": "Q2",
+   "ready_after_s": 168.6,
+   "mem_after_load_gib": 17.29,
+   "lowest_mem_gib": 16.52,
+   "highest_temp_c": 71.0,
+   "median_mhz": 2411.0,
+   "no_route_out": true
+  },
+  {
+   "segment": "Q3",
+   "ready_after_s": 167.2,
+   "mem_after_load_gib": 17.48,
+   "lowest_mem_gib": 15.84,
+   "highest_temp_c": 72.0,
+   "median_mhz": 2405.0,
+   "no_route_out": true
+  },
+  {
+   "segment": "Q4",
+   "ready_after_s": 168.3,
+   "mem_after_load_gib": 17.51,
+   "lowest_mem_gib": 15.17,
+   "highest_temp_c": 75.0,
+   "median_mhz": 2405.0,
+   "no_route_out": true
+  }
+ ],
+ "new": [
+  {
+   "segment": "Q1",
+   "ready_after_s": 94.7,
+   "mem_after_load_gib": 17.59,
+   "lowest_mem_gib": 15.95,
+   "highest_temp_c": 73.0,
+   "median_mhz": 2411.0,
+   "no_route_out": true
+  },
+  {
+   "segment": "Q2",
+   "ready_after_s": 86.4,
+   "mem_after_load_gib": 17.5,
+   "lowest_mem_gib": 15.23,
+   "highest_temp_c": 71.0,
+   "median_mhz": 2405.0,
+   "no_route_out": true
+  },
+  {
+   "segment": "Q3",
+   "ready_after_s": 88.6,
+   "mem_after_load_gib": 17.08,
+   "lowest_mem_gib": 15.27,
+   "highest_temp_c": 72.0,
+   "median_mhz": 2405.0,
+   "no_route_out": true
+  },
+  {
+   "segment": "Q4",
+   "ready_after_s": 89.1,
+   "mem_after_load_gib": 17.09,
+   "lowest_mem_gib": 15.58,
+   "highest_temp_c": 72.0,
+   "median_mhz": 2405.0,
+   "no_route_out": true
+  }
+ ],
+ "official": [
+  {
+   "segment": "Q1",
+   "ready_after_s": 191.9,
+   "mem_after_load_gib": 21.69,
+   "lowest_mem_gib": 20.36,
+   "highest_temp_c": 70.0,
+   "median_mhz": 2405.0,
+   "no_route_out": true
+  },
+  {
+   "segment": "Q2",
+   "ready_after_s": 193.1,
+   "mem_after_load_gib": 21.63,
+   "lowest_mem_gib": 19.73,
+   "highest_temp_c": 69.0,
+   "median_mhz": 2405.0,
+   "no_route_out": true
+  },
+  {
+   "segment": "Q3",
+   "ready_after_s": 188.7,
+   "mem_after_load_gib": 22.76,
+   "lowest_mem_gib": 20.6,
+   "highest_temp_c": 69.0,
+   "median_mhz": 2405.0,
+   "no_route_out": true
+  },
+  {
+   "segment": "Q4",
+   "ready_after_s": 194.5,
+   "mem_after_load_gib": 21.86,
+   "lowest_mem_gib": 20.53,
+   "highest_temp_c": 70.0,
+   "median_mhz": 2405.0,
+   "no_route_out": true
+  }
+ ]
+}

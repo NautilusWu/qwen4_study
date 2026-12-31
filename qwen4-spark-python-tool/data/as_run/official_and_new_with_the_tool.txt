@@ -1,0 +1,36 @@
+B2-opt + tool          correct  96  private 59/60  public 37/40  no answer  0  tokens per correct    14455  | 79 problems: 77 right, 1.30 min per correct, median 50 s, 148.2 tok/s  | all 100: -
+new + tool             correct  92  private 57/60  public 35/40  no answer  0  tokens per correct    12663  | 79 problems: 73 right, 1.03 min per correct, median 36 s, 178.5 tok/s  | all 100: -
+fp8 + tool             correct  90  private 56/60  public 34/40  no answer  0  tokens per correct    13957  | 79 problems: 72 right, 3.93 min per correct, median 133 s, 49.3 tok/s  | all 100: 4.77
+B2-opt, run 1 (B2)     correct  54  private 31/60  public 23/40  no answer  2  tokens per correct   120683  | 79 problems: 40 right, 16.58 min per correct, median 457 s, 129.8 tok/s  | all 100: -
+B2-opt, run 2          correct  61  private 35/60  public 26/40  no answer  1  tokens per correct   104072  | 79 problems: 47 right, 11.51 min per correct, median 320 s, 151.9 tok/s  | all 100: -
+new, run 1             correct  55  private 33/60  public 22/40  no answer  9  tokens per correct   135781  | 79 problems: 42 right, 11.95 min per correct, median 286 s, 195.6 tok/s  | all 100: -
+new, run 2             correct  55  private 36/60  public 19/40  no answer  6  tokens per correct   142461  | 79 problems: 46 right, 11.29 min per correct, median 329 s, 200.9 tok/s  | all 100: -
+official, Part 3       correct  62  private 36/60  public 26/40  no answer  3  tokens per correct    97120
+official, Part 4       correct  51  private 30/60  public 21/40  no answer  5  tokens per correct   134182  | 79 problems: 40 right, 43.24 min per correct, median 1150 s, 49.9 tok/s  | all 100: 44.53
+
+OFFICIAL FP8, with the tool against without
+   correct 90 against 62 and 51: +33.5 points (+24.5 to +42.0) -> more correct
+   minutes per correct 4.77 against 44.53: 9.34 (6.18-14.96) times less -> less time
+   RULE: confirmed
+   tokens per correct 8.16 (5.41-13.02) times fewer
+   against B2-opt, both with the tool: correct -6.0 points (-12.0 to -1.0); only official : only B2-opt 1 : 7, McNemar p 0.0703
+   79 problems, B2-opt needs less time per correct: 3.02 (2.54-3.57) usual problem 2.69 (2.35-3.08) tok/s on the usual problem 3.15 (3.08-3.23) tokens per correct 0.97 (0.83-1.12)
+   B2-opt with the tool against the official setup without, 79 problems, time per correct: 33.29 (22.70-50.92)
+
+NEW VERSION against B2-opt, both with the tool
+   correct 92 (line 92); without an answer 0 (at most 3); time on the usual problem, B2-opt / new: 1.30 (1.11-1.53)
+   RULE: suggest the new version for use with the tool
+   correct -4.0 points (-9.0 to +1.0); only new : only B2-opt 1 : 5, McNemar p 0.2188
+   79 problems: time per correct, B2-opt / new 1.26 (1.02-1.55) tok/s on the usual problem, new / B2-opt 1.19 (1.16-1.21) tokens on the usual problem, B2-opt / new 1.19 (1.05-1.36)
+   with the tool against without: correct +37.0 points (+28.0 to +46.5); time per correct 11.27 (7.68-16.64) times less
+
+B2-opt: writing 95.9%, scripts 3.1%, waiting for the first token 1.0%; calls 450 median 3.0 without a call 0 scripts that failed 37 calls read back 1 server failures [] not correct {'VRB-D017': 'wrong', 'VRB-P017': 'wrong', 'VRB-P030': 'wrong', 'VRB-P035': 'wrong'}
+new: writing 85.9%, scripts 12.7%, waiting for the first token 1.4%; calls 462 median 3.0 without a call 0 scripts that failed 73 calls read back 5 server failures [] not correct {'VRB-D009': 'wrong', 'VRB-D017': 'invalid', 'VRB-D019': 'wrong', 'VRB-P030': 'wrong', 'VRB-P032': 'wrong', 'VRB-P033': 'wrong', 'VRB-P035': 'wrong', 'VRB-P036': 'wrong'}
+fp8: writing 97.3%, scripts 1.6%, waiting for the first token 1.1%; calls 451 median 3.0 without a call 0 scripts that failed 50 calls read back 1 server failures [] not correct {'VRB-D017': 'wrong', 'VRB-D019': 'wrong', 'VRB-H026': 'wrong', 'VRB-H039': 'invalid', 'VRB-P006': 'invalid', 'VRB-P029': 'wrong', 'VRB-P030': 'wrong', 'VRB-P034': 'wrong', 'VRB-P035': 'wrong', 'VRB-P036': 'wrong'}
+   algorithm            20: B2-opt + tool 20, new + tool 20, fp8 + tool 19, B2 13, B2-opt 16, new 13, new (2) 16, official 13, official (2) 12
+   error_insufficiency  20: B2-opt + tool 20, new + tool 20, fp8 + tool 20, B2 16, B2-opt 19, new 18, new (2) 17, official 18, official (2) 16
+   logic                20: B2-opt + tool 19, new + tool 19, fp8 + tool 20, B2 9, B2-opt 10, new 11, new (2) 11, official 13, official (2) 8
+   math                 20: B2-opt + tool 19, new + tool 18, fp8 + tool 17, B2 13, B2-opt 12, new 10, new (2) 7, official 12, official (2) 11
+   novel_rules          20: B2-opt + tool 18, new + tool 15, fp8 + tool 14, B2 3, B2-opt 4, new 3, new (2) 4, official 6, official (2) 4
+time per step, new: -0.10% against the runs without a tool (260 windows, fit on 7532) 
+time per step, fp8: -0.68% against the runs without a tool (1910 windows, fit on 13498) 

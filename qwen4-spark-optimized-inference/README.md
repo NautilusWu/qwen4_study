@@ -127,3 +127,5 @@ VRB-100 v1.0.0, as in Parts 1 to 3: the author's own set of 100 verifiable reaso
 The next part gives the same setups an offline Python tool. How the kernels and the drafter were made, and what did not work, comes later.
 
 Code: MIT ([LICENSE](LICENSE)); the patches in `recipes/` are Apache-2.0, like the repository they change.
+
+**Next:** [Part 5](../qwen4-spark-python-tool/), the same setups with an offline Python tool.
